@@ -1,0 +1,204 @@
+/* ─────────────────────────────────────────────────────────────
+   stickers: the margin cast (see js/stickers.js)
+   screens ≥1400px: each layer gets a third column, the margin, between the content
+   and the packet (the slim dock up to 1899px, the full panel from 1900px).
+   a sticker rides along in it, sticky. narrower: it sits under the layer's content.
+   ───────────────────────────────────────────────────────────── */
+:root{--sw-p:200px;--sw-l:270px}
+
+/* ── the margin column ── */
+@media (min-width:1400px){
+  :root{--sw-p:300px;--sw-l:400px}
+  .layer{grid-template-columns:150px minmax(0,1fr) clamp(300px,24vw,440px)}
+  .layer .content{padding-right:28px}
+  .layer > .stage{grid-column:3;grid-row:1;align-self:stretch;position:relative;min-width:0;container-type:inline-size}
+  .layer > .stage .stage-in{position:sticky;top:calc(var(--bar-h) + 20px);height:calc(100vh - var(--bar-h) - 40px);max-height:980px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 16px 0 10px}
+  .layer > .stage .stk{touch-action:none}
+  /* a faint ink gutter line so the margin reads as part of the page */
+  .layer > .stage::before{content:"";position:absolute;left:0;top:150px;bottom:140px;width:0;border-left:2px dotted var(--rule)}
+}
+@media (min-width:1900px){:root{--sw-p:330px;--sw-l:440px}}
+@media (min-width:2200px){
+  :root{--sw-p:400px;--sw-l:540px}
+  .layer{grid-template-columns:170px minmax(0,1180px) minmax(440px,1fr)}
+  .content{max-width:1180px}
+}
+
+/* ── under-the-content layout (laptops, tablets, phones) + the footer sleeper ── */
+.content > .stage,.stage.foot{margin:64px 0 0;container-type:normal}
+.content > .stage .stage-in,.stage.foot .stage-in{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;align-items:center;gap:6px 30px;max-width:720px;position:relative}
+.content > .stage .stk-wrap,.stage.foot .stk-wrap{grid-row:1/3;grid-column:1}
+.content > .stage .bub,.stage.foot .bub{grid-column:2;grid-row:1;align-self:end;margin:0}
+.content > .stage .stk-cap,.stage.foot .stk-cap{grid-column:2;grid-row:2;align-self:start;text-align:left}
+.content > .stage .stage-kanji,.stage.foot .stage-kanji{display:none}
+.hero > .stage{margin-top:44px}
+@media (max-width:560px){
+  :root{--sw-p:130px;--sw-l:170px}
+  .content > .stage .stage-in{gap:6px 16px}
+}
+
+/* ── the sticker ── */
+.stage{--lift:0}
+.stk-wrap{position:relative;transform:translateY(var(--py,0)) rotate(var(--pr,0));transition:transform .25s linear}
+.stk{display:block;position:relative;z-index:3;background:none;border:0;padding:0;margin:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--dr,0));transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+.stage.drag .stk{cursor:grabbing;transition:transform .08s linear;z-index:200}
+.stage.homing .stk{transition:transform .6s cubic-bezier(.3,1.5,.4,1)}
+.stk:focus-visible{outline:none}
+.stk:focus-visible .stk-idle{outline:2px dashed var(--cur);outline-offset:8px;border-radius:8px}
+.stk-land{display:block;transform:rotate(var(--r,0));opacity:0}
+.stage.in .stk-land{opacity:1;animation:slap .62s cubic-bezier(.2,.9,.3,1.25) both}
+.stk-land.reslap{animation:reslap .4s cubic-bezier(.2,.9,.3,1.3)!important}
+@keyframes slap{0%{opacity:0;transform:translate(26px,-40px) scale(1.65) rotate(calc(var(--r,0) - 16deg));filter:blur(3px)}
+  55%{opacity:1;transform:scale(.94) rotate(calc(var(--r,0) + 2deg));filter:none}100%{opacity:1;transform:rotate(var(--r,0))}}
+@keyframes reslap{0%{transform:scale(1.08) rotate(var(--r,0))}55%{transform:scale(.96) rotate(var(--r,0))}100%{transform:rotate(var(--r,0))}}
+.stk-tilt{display:block;transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) scale(calc(1 + var(--lift) * .06));
+  transition:transform .35s var(--ease)}
+.stage.hover .stk-tilt{--lift:1;transition:transform .08s linear}
+.stage.drag .stk-tilt{--lift:1.6;--rx:0deg;--ry:0deg}
+.stk-idle{display:block;position:relative;width:min(var(--sw),86cqi,calc(54vh * var(--ar)));aspect-ratio:var(--ar)}
+.content > .stage .stk-idle,.stage.foot .stk-idle{width:var(--sw)}
+.stk img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;
+  filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.18)) drop-shadow(0 10px 14px rgba(20,14,6,.22));transition:filter .3s}
+.layer[data-tone="dark"] .stk img{filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.5)) drop-shadow(0 12px 18px rgba(0,0,0,.55))}
+.stage.hover .stk img{filter:drop-shadow(0 3px 0 rgba(0,0,0,.16)) drop-shadow(0 22px 26px rgba(20,14,6,.3))}
+.stage.drag .stk img{filter:drop-shadow(0 4px 0 rgba(0,0,0,.14)) drop-shadow(0 36px 34px rgba(0,0,0,.35))}
+
+/* holographic glare, clipped to the sticker's own shape */
+.glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;mix-blend-mode:soft-light;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  background:
+    radial-gradient(circle at var(--gx,50%) var(--gy,30%), rgba(255,255,255,.95), transparent 42%),
+    linear-gradient(115deg, transparent 20%, rgba(255,90,31,.55) 36%, rgba(232,163,23,.5) 44%, rgba(47,179,201,.5) 54%, rgba(161,132,248,.55) 64%, transparent 80%);
+  background-size:100% 100%, 260% 260%;background-position:0 0, var(--gx,50%) var(--gy,50%)}
+.stage.hover .glare,.stage.drag .glare{opacity:1}
+
+/* cards: a taped-in page / a print */
+.card .stk img{background:#fff;padding:7px;border:1.5px solid rgba(21,19,15,.5);box-sizing:border-box}
+.tape{position:absolute;width:34%;height:30px;background:rgba(240,226,190,.72);box-shadow:0 1px 2px rgba(0,0,0,.12);z-index:2;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent 0);
+  background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 3px, transparent 3px 7px)}
+.tape.t1{top:-13px;left:-8%;transform:rotate(-28deg)}
+.tape.t2{top:-11px;right:-8%;transform:rotate(24deg)}
+.layer[data-tone="dark"] .tape{background-color:rgba(232,131,74,.55)}
+
+/* the sound-effect word that flashes when it lands */
+.stk-sfx{position:absolute;z-index:4;right:-6%;top:-4%;font:400 clamp(26px,3cqi,44px)/1 var(--sfx);color:var(--paper);-webkit-text-stroke:2px var(--ink);paint-order:stroke;
+  transform:rotate(12deg);opacity:0;pointer-events:none;letter-spacing:-.04em;white-space:nowrap}
+.layer[data-tone="dark"] .stk-sfx{color:var(--lc);-webkit-text-stroke-color:#07090c}
+.stage.in .stk-sfx{animation:sfxpop 1.5s .18s var(--ease) both}
+@keyframes sfxpop{0%{opacity:0;transform:scale(.3) rotate(30deg)}18%{opacity:1;transform:scale(1.15) rotate(10deg)}30%{transform:scale(1) rotate(12deg)}75%{opacity:1}100%{opacity:0;transform:translateY(-14px) rotate(12deg)}}
+
+/* ── speech bubble ── */
+.bub{position:relative;z-index:5;max-width:min(380px,94cqi);margin:0 0 24px;padding:14px 20px 13px;background:#fff;color:var(--ink);border:2.5px solid var(--ink);
+  border-radius:24px 30px 26px 22px / 26px 22px 30px 24px;opacity:0;transform:scale(.6);transform-origin:50% 100%;transition:opacity .25s, transform .4s cubic-bezier(.2,1.5,.4,1)}
+.bub.on{opacity:1;transform:none}
+.bub.pop{animation:bubpop .3s cubic-bezier(.2,1.5,.4,1)}
+@keyframes bubpop{0%{transform:scale(.92)}}
+.bub p{margin:0;font:600 clamp(21px,1.35vw,25px)/1.12 var(--hand);min-height:1.12em}
+.bub::before,.bub::after{content:"";position:absolute;left:50%;border-style:solid}
+.bub::before{bottom:-17px;margin-left:-6px;border-width:17px 9px 0 9px;border-color:var(--ink) transparent transparent;transform:skewX(-18deg)}
+.bub::after{bottom:-12px;margin-left:-3px;border-width:13px 6px 0 6px;border-color:#fff transparent transparent;transform:skewX(-18deg)}
+.layer[data-tone="dark"] .bub{border-color:#07090c;box-shadow:5px 5px 0 var(--lc)}
+.layer[data-tone="light"] .bub{box-shadow:5px 5px 0 color-mix(in srgb, var(--lc) 55%, transparent)}
+/* narration box for the cards (no one is "speaking") */
+.bub.box{border-radius:2px;padding:10px 14px}
+.bub.box p{font:500 13.5px/1.45 var(--mono)}
+.bub.box::before,.bub.box::after{display:none}
+.tcur{display:inline-block;width:2px;height:.9em;margin-left:2px;background:currentColor;vertical-align:-.08em;animation:blink .8s steps(1) infinite}
+/* in the compact layout the tail points left, at the sticker */
+.content > .stage .bub,.stage.foot .bub{transform-origin:0 50%}
+.content > .stage .bub::before,.stage.foot .bub::before{left:-17px;bottom:auto;top:50%;margin:-9px 0 0;border-width:9px 17px 9px 0;border-color:transparent var(--ink) transparent transparent;transform:skewY(-14deg)}
+.content > .stage .bub::after,.stage.foot .bub::after{left:-11px;bottom:auto;top:50%;margin:-6px 0 0;border-width:6px 12px 6px 0;border-color:transparent #fff transparent transparent;transform:skewY(-14deg)}
+
+.stk-cap{margin:20px 0 0;font:600 22px/1.1 var(--hand);color:var(--mut);text-align:center;transform:rotate(-1.5deg)}
+.stk-cap .mono{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb, var(--lc) 80%, var(--mut))}
+
+/* the giant layer name watermark, vertical, behind the sticker */
+.stage-kanji{position:absolute;z-index:-1;right:2%;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;pointer-events:none;user-select:none;
+  font:400 clamp(90px,14cqi,190px)/1 var(--sfx);color:transparent;-webkit-text-stroke:1.5px var(--lc);opacity:.16;letter-spacing:-.02em;white-space:nowrap;line-height:1}
+.layer[data-tone="dark"] .stage-kanji{opacity:.22}
+
+/* ── idle personalities ── */
+.stage.in .stk-idle{animation:var(--idle) both}
+.idle-hop{--idle:hop 2.6s 1.2s ease-in-out infinite}
+.idle-sway{--idle:sway 5s 1s ease-in-out infinite}
+.idle-breathe{--idle:breathe 3.8s 1s ease-in-out infinite}
+.idle-doze{--idle:sway 7s 1s ease-in-out infinite}
+.idle-jab{--idle:jab 4.2s 1.4s ease-in-out infinite}
+.idle-pulse{--idle:breathe 2.2s 1s ease-in-out infinite}
+@keyframes hop{0%,62%,100%{transform:none}70%{transform:translateY(-14px) rotate(-2deg)}78%{transform:translateY(0) scaleY(.96)}86%{transform:translateY(-6px)}94%{transform:none}}
+@keyframes sway{50%{transform:rotate(1.8deg) translateY(-3px)}}
+@keyframes breathe{50%{transform:scale(1.022)}}
+@keyframes jab{0%,70%,100%{transform:none}74%{transform:translateX(9px) rotate(1.5deg)}78%{transform:none}82%{transform:translateX(9px) rotate(1.5deg)}86%{transform:none}}
+.stk-idle.wig{animation:wig .5s ease!important}
+@keyframes wig{20%{transform:rotate(-5deg) scale(1.04)}45%{transform:rotate(4deg)}70%{transform:rotate(-2deg)}}
+/* zzz for the sleepy ones */
+.idle-doze .stk-idle::after{content:"z";position:absolute;right:16%;top:-2%;font:700 26px var(--hand);color:color-mix(in srgb, var(--lc) 75%, var(--ink));
+  animation:zz 3.2s ease-in infinite;pointer-events:none}
+.idle-doze .stk-idle::before{content:"z";position:absolute;right:8%;top:6%;font:700 18px var(--hand);color:color-mix(in srgb, var(--lc) 75%, var(--ink));
+  animation:zz 3.2s 1.6s ease-in infinite;pointer-events:none}
+.layer[data-tone="dark"] .idle-doze .stk-idle::after,.layer[data-tone="dark"] .idle-doze .stk-idle::before{color:var(--lc)}
+@keyframes zz{0%{opacity:0;transform:translate(0,10px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translate(22px,-46px) scale(1.4) rotate(14deg)}}
+
+/* ── header counter ── */
+.stk-pill .stk-star{color:var(--cur);font-size:13px;transition:color .5s}
+.stk-pill.bump{animation:bump .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{30%{transform:scale(1.22) rotate(-6deg)}}
+.stk-pill.full{background:var(--cur);border-color:var(--cur);color:#111}
+.stk-pill.full .stk-star{color:#111}
+@media (max-width:1300px){.stk-pill .lbl{display:none}}
+
+/* the sticker flying into the header counter, and the confetti */
+.flyer{position:fixed;z-index:400;pointer-events:none;object-fit:contain;will-change:transform;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+
+/* ── toast ── */
+#toast{position:fixed;left:50%;bottom:24px;z-index:450;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);padding:7px 18px 7px 8px;border-radius:999px;
+  background:#15130f;color:#f3efe7;border:1.5px solid rgba(255,255,255,.14);font:12.5px/1.3 var(--mono);box-shadow:0 18px 40px -12px rgba(0,0,0,.6);
+  transform:translate(-50%,140%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,1.3,.4,1), opacity .3s}
+#toast.on{transform:translate(-50%,0);opacity:1}
+#toast img{width:34px;height:34px;object-fit:contain;flex:none}
+#toast b{color:var(--cur);font-weight:600}
+@media (max-width:1240px){#toast{bottom:66px}}
+
+/* ── footer: the sleeper + the book ── */
+.end-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 40px;margin-bottom:24px}
+.end-top .end-big{margin:0}
+.end-top .stage.foot{margin:0;--sw-l:250px}
+.stage.foot .bub{box-shadow:5px 5px 0 var(--c1)}
+.stage.foot .stk-cap .mono{color:var(--c1)}
+.stage.foot{--lc:var(--c1)}
+
+.book{position:relative;margin:10px 0 44px;padding:24px 24px 20px;border:2px solid rgba(236,239,243,.16);border-radius:6px;
+  background:repeating-linear-gradient(0deg, transparent 0 31px, rgba(236,239,243,.04) 31px 32px), rgba(255,255,255,.02)}
+.book::before{content:"";position:absolute;left:22px;top:-2px;width:64px;height:12px;background:var(--c1);transform:skewX(-14deg)}
+.book-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:18px}
+.book-h h3{margin:0;font:600 clamp(28px,2.4vw,36px)/1 var(--hand);color:#fff}
+.book-h .mono{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--c1)}
+.book-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px}
+.slot{width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px 10px;border:2px dashed rgba(236,239,243,.18);border-radius:10px;background:none;cursor:pointer;
+  color:var(--lt-2);transition:border-color .2s, background .2s, transform .2s var(--ease)}
+.slot:hover{border-color:var(--c1);transform:translateY(-3px)}
+.slot-img{display:grid;place-items:center;width:100%;height:96px}
+.slot img{max-width:92%;max-height:96px;object-fit:contain;filter:brightness(0) invert(1) opacity(.1);transform:rotate(var(--r,0));transition:filter .4s, transform .4s}
+.slot-l{font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.slot-n{font:600 18px/1.05 var(--hand);text-align:center;min-height:1.05em}
+.slot.got{border-style:solid;border-color:rgba(232,131,74,.35);background:rgba(232,131,74,.05);color:var(--lt)}
+.slot.got img{filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.slot.got:hover img{transform:rotate(0) scale(1.08)}
+.slot.new img{animation:slotin .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes slotin{0%{transform:scale(1.8) rotate(-20deg);opacity:0}}
+.book-hint{margin:16px 0 0!important;font-size:12px;color:var(--lt-2)}
+.book-reset{background:none;border:0;padding:0;color:var(--c1);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* the "complete" hanko stamp */
+.book::after{content:"完";position:absolute;right:22px;bottom:-30px;width:74px;height:74px;display:grid;place-items:center;border:4px double #e0483a;border-radius:50%;
+  font:400 38px/1 var(--sfx);color:#e0483a;background:rgba(7,9,12,.85);transform:rotate(-14deg) scale(0);opacity:0;transition:transform .5s cubic-bezier(.2,1.6,.4,1), opacity .2s}
+.book.done::after{transform:rotate(-14deg) scale(1);opacity:.95}
+
+@media (prefers-reduced-motion:reduce){
+  .stk-land{opacity:1}
+  .stage.in .stk-idle,.idle-doze .stk-idle::after,.idle-doze .stk-idle::before{animation:none}
+  .stk-wrap{transform:none}
+  .bub{transition:none}
+}
