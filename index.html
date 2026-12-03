@@ -1,615 +1,478 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>krish Shrestha</title>
-<meta name="description" content="krish shrestha · systems, networks, security · kathmandu · one cat" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Ctext x='50%25' y='50%25' dy='.35em' text-anchor='middle' fill='%23e8e8e8' font-family='monospace' font-size='20' font-weight='500'%3Ek%3C/text%3E%3C/svg%3E">
-
-<!--
-    hi. welcome to the source.
-
-    everything here is hand-written html/css/js — no frameworks, no build step,
-    one html file, one brain. the imperfections are mine. the cat is also mine.
-
-              /\_/\
-             ( o.o )    "miau." — linus, sysadmin cat, 2026
-              > ^ <
-             ( _._ )
-
-    if you got this far, mail me: Krishshrestha768@gmail.com
-    the password is not in the source. i learned that one the hard way.
--->
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krish Shrestha — down the stack</title>
+<meta name="description" content="Krish Shrestha: cloud security and networking in Kathmandu. SD-WAN, SSE and ZTNA validation, network automation, VAPT. A portfolio you read from layer 7 down to layer 1.">
+<meta name="author" content="Krish Shrestha">
+<meta name="theme-color" content="#f3efe7">
+<meta property="og:title" content="Krish Shrestha — down the stack">
+<meta property="og:description" content="Write a message, scroll, and watch it get wrapped layer by layer until it's bits on copper headed to Kathmandu.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://shresthakrish.com.np/assets/og.png">
+<meta property="og:url" content="https://shresthakrish.com.np/">
+<link rel="canonical" href="https://shresthakrish.com.np/">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Krish Shrestha","jobTitle":"Cyber Security Research and Validation Trainee","worksFor":{"@type":"Organization","name":"SecureIQ Lab"},"address":{"@type":"PostalAddress","addressLocality":"Kathmandu","addressCountry":"NP"},"alumniOf":"Islington College, London Metropolitan University","knowsAbout":["SD-WAN","ZTNA","SSE","Network automation","Ansible","AWS","VAPT","Memory forensics"],"url":"https://shresthakrish.com.np/","sameAs":["https://github.com/gitgudKrish","https://linkedin.com/in/krishshrestha768/"]}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#141414; --bg-2:#1a1a1a; --bg-3:#101010;
-    --fg:#e8e8e8; --mute:#888; --dim:#555;
-    --line:#262626; --line-2:#333;
-    --mark:oklch(0.78 0.10 150);
-    --hi:oklch(0.84 0.14 72);
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg)}
-  body{
-    font-family:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size:14px; line-height:1.7; font-weight:400;
-    -webkit-font-smoothing:antialiased; text-rendering:geometricPrecision;
-    overflow-x:hidden;
-  }
-  ::selection{background:#2d2d2d;color:#fff}
-  a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .15s,color .15s}
-  a:hover{border-bottom-color:var(--fg)}
-  code{font-family:inherit;color:var(--mark);background:#1d211c;padding:0 4px;border:1px solid #252a22}
-  kbd{font-family:inherit;font-size:11px;color:var(--fg);background:var(--bg-2);border:1px solid var(--line-2);padding:1px 5px;border-bottom-width:2px}
-
-  .wrap{max-width:1020px;margin:0 auto;padding:72px 48px 120px;position:relative}
-
-  /* top corners */
-  .corner{position:absolute;top:28px;color:var(--dim);font-size:11px;letter-spacing:.04em;z-index:2}
-  .corner.l{left:32px;display:flex;gap:10px;align-items:center}
-  .corner.r{right:32px;text-align:right;display:flex;gap:16px}
-  .corner a{color:var(--mute);border-bottom:none}
-  .corner a:hover{color:var(--fg)}
-  .corner .live{display:inline-block;width:6px;height:6px;background:var(--mark);animation:pulse 2.2s ease-in-out infinite}
-  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
-
-  /* ─── hero ─── */
-  .hero{padding:12px 0 0;margin-bottom:72px}
-  .hero-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,1fr);gap:48px;align-items:end;margin-bottom:26px}
-  @media (max-width:820px){ .hero-top{grid-template-columns:1fr;gap:28px;align-items:start} }
-
-  h1{font-size:clamp(42px, 5.2vw, 62px);font-weight:600;letter-spacing:-.02em;margin:0 0 8px;color:var(--fg);line-height:1.02}
-  h1 .dot{color:var(--hi)}
-  h1 .k{display:inline-block;cursor:pointer;position:relative;transition:color .15s}
-  h1 .k:hover{color:var(--hi)}
-  h1 .k::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--hi);transform:scaleX(0);transform-origin:left;transition:transform .25s}
-  h1 .k:hover::after{transform:scaleX(1)}
-
-  .tag{color:var(--mute);font-size:15px;margin:0 0 12px}
-  .tag b{color:var(--fg);font-weight:500}
-
-  .now{font-size:12px;color:var(--dim);margin:0;display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
-  .now span{display:inline-flex;gap:6px;align-items:baseline}
-  .now .k{color:var(--dim)}
-  .now .v{color:var(--mute)}
-  .now .v.hot{color:var(--fg)}
-  .now .sep{color:var(--line-2)}
-
-  .net{position:relative;padding:16px 0 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;line-height:1.5;color:var(--dim);white-space:pre;overflow:hidden}
-  .net .label{position:absolute;top:4px;right:0;color:var(--dim);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
-  .net pre{margin:0;color:var(--dim)}
-  .net .pkt{position:absolute;color:var(--hi);font-weight:600;transition:opacity .25s}
-
-  /* inline nav inside the hero */
-  nav.inline{
-    display:flex;flex-wrap:wrap;gap:6px 24px;
-    font-size:12px;color:var(--mute);margin:28px 0 32px;
-    padding:11px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  }
-  nav.inline a{color:var(--mute);border-bottom:none;padding:2px 0}
-  nav.inline a:hover{color:var(--fg)}
-  nav.inline a::before{content:"→ ";color:var(--dim)}
-
-  .lede{font-size:15px;line-height:1.75;max-width:66ch;margin:0 0 14px;color:var(--fg)}
-  .lede.quiet{color:var(--mute)}
-  .lede b{color:var(--fg);font-weight:500}
-  .lede em{font-style:normal;background:linear-gradient(transparent 66%, #2d2d2d 66%);padding:0 2px}
-
-  .whoami{
-    margin:18px 0 0;padding:14px 16px;background:var(--bg-3);border:1px solid var(--line);
-    font-size:13px;color:var(--fg);max-width:62ch;
-    max-height:0;opacity:0;overflow:hidden;
-    transition:max-height .4s ease, opacity .3s ease, padding .3s ease;
-    padding-top:0;padding-bottom:0;border-width:0 1px;
-  }
-  .whoami.open{max-height:420px;opacity:1;padding-top:14px;padding-bottom:14px;border-width:1px}
-  .whoami .prompt{color:var(--mark)}
-  .whoami .out{color:var(--fg);display:block;margin-top:8px;white-space:pre-wrap}
-  .whoami .out span.m{color:var(--mute)}
-
-  /* ─── sections ─── */
-  h2{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:72px 0 26px;padding:0;display:flex;align-items:baseline;gap:12px}
-  section:first-of-type h2{margin-top:0}
-  h2 .aside{font-size:11px;letter-spacing:.04em;text-transform:none;color:var(--dim);font-weight:400}
-  h2 .count{margin-left:auto;color:var(--dim);font-weight:400;font-size:10px;letter-spacing:.05em}
-
-  .prose{color:var(--fg);max-width:72ch}
-  .prose p{margin:0 0 12px}
-  .prose .m{color:var(--mute)}
-  .prose .q{color:var(--dim);font-style:italic}
-
-  /* two-col bands */
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-  .two > *{min-width:0}
-  @media (max-width:820px){ .two{grid-template-columns:1fr;gap:48px} }
-
-  /* projects */
-  .thing{margin:0;padding:20px 0;border-top:1px solid var(--line)}
-  .thing:last-of-type{border-bottom:1px solid var(--line)}
-  .thing .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-  .thing .name{color:var(--fg);font-weight:500;font-size:16px}
-  .thing .when{color:var(--mute);font-size:12px}
-  .thing .spark{color:var(--dim);font-size:12px;margin-left:auto;font-style:italic}
-  .thing p{color:var(--fg);margin:8px 0 0;max-width:70ch}
-  .thing p.m{color:var(--mute)}
-  .thing .tiny{color:var(--dim);font-size:12px;margin-top:8px;font-style:italic}
-
-  .more-btn{display:inline-block;margin-top:10px;background:none;border:none;padding:0;cursor:pointer;font:inherit;color:var(--mute);font-size:12px;border-bottom:1px dashed var(--line-2)}
-  .more-btn:hover{color:var(--fg);border-bottom-color:var(--fg)}
-  .more-btn .chev{display:inline-block;transition:transform .2s}
-  .more-btn.open .chev{transform:rotate(180deg)}
-
-  .log{max-height:0;opacity:0;overflow:hidden;transition:max-height .45s ease,opacity .3s ease,margin .3s ease;margin-top:0}
-  .log.open{max-height:600px;opacity:1;margin-top:12px}
-  .log pre{margin:0;padding:12px 14px;background:var(--bg-3);border:1px solid var(--line);font-size:12px;color:var(--mute);line-height:1.6;white-space:pre-wrap}
-  .log pre .ok{color:var(--mark)}
-  .log pre .warn{color:var(--hi)}
-  .log pre .m{color:var(--dim)}
-
-  /* work */
-  .cv .row{display:grid;grid-template-columns:170px 1fr;gap:8px 28px;padding:14px 0;border-top:1px solid var(--line)}
-  .cv .row:last-child{border-bottom:1px solid var(--line)}
-  .cv .when{color:var(--mute);font-size:12px;padding-top:4px;white-space:nowrap}
-  .cv b{font-weight:500}
-  .cv .co{color:var(--mute)}
-  .cv .note{color:var(--mute);font-size:12px;display:block;margin-top:4px;max-width:70ch}
-
-  /* find me */
-  .find{font-size:13px;color:var(--fg);display:grid;grid-template-columns:28px 1fr auto;gap:6px 16px;align-items:baseline}
-  .find .h{color:var(--dim);font-variant-numeric:tabular-nums;font-size:12px}
-  .find .w{color:var(--mute);font-size:13px}
-  .find .v{color:var(--fg);text-align:right}
-  .find .v a{color:var(--fg)}
-  .find .ms{color:var(--dim);font-size:11px;margin-left:8px;font-variant-numeric:tabular-nums}
-
-  /* guestbook */
-  .gb{margin-top:6px}
-  .gb-list{list-style:none;padding:0;margin:0 0 14px;font-size:13px;color:var(--fg)}
-  .gb-list li{padding:8px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:100px 1fr;gap:12px}
-  .gb-list li:last-child{border-bottom:1px solid var(--line)}
-  .gb-list .who{color:var(--mute);font-size:12px}
-  .gb-list .what{color:var(--fg)}
-  .gb-list .what::before{content:"“";color:var(--dim)}
-  .gb-list .what::after{content:"”";color:var(--dim)}
-  .gb-form{display:flex;gap:10px;align-items:center;margin-top:4px;font-size:13px}
-  .gb-form .p{color:var(--mark)}
-  .gb-form input{flex:1;background:transparent;border:none;border-bottom:1px solid var(--line-2);color:var(--fg);font:inherit;padding:6px 0;outline:none}
-  .gb-form input:focus{border-bottom-color:var(--fg)}
-  .gb-form input::placeholder{color:var(--dim)}
-  .gb-form .hint{color:var(--dim);font-size:11px}
-
-  /* footer */
-  footer{margin-top:88px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;line-height:1.9}
-  footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-  footer .colophon{color:var(--mute);max-width:48ch}
-  footer .colophon b{color:var(--fg);font-weight:500}
-  footer .stats{margin-top:14px;color:var(--mute)}
-  footer .stats span{color:var(--fg)}
-  footer .stats .sep{color:var(--line-2);padding:0 8px}
-
-  .whisper{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(8px);background:var(--bg-2);border:1px solid var(--line);padding:9px 14px;font-size:12px;color:var(--mute);opacity:0;transition:opacity .35s,transform .35s;pointer-events:none;z-index:50;max-width:90vw}
-  .whisper.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-  .trail{position:fixed;pointer-events:none;z-index:40;width:4px;height:4px;background:var(--fg);opacity:.35;transition:opacity .6s linear, transform .6s linear}
-
-  @media (max-width:640px){
-    .wrap{padding:56px 20px 80px}
-    .corner{font-size:10px;top:22px}
-    .corner.l{left:20px}
-    .corner.r{right:20px;gap:10px}
-    .cv .row{grid-template-columns:1fr;gap:2px}
-    .cv .when{padding-top:0}
-    .find{grid-template-columns:28px 1fr;gap:2px 12px}
-    .find .w{display:none}
-    h2 .aside, h2 .count{display:none}
-    .gb-list li{grid-template-columns:1fr;gap:2px}
-    .net{font-size:10px}
-  }
-
-  @media print{
-    body{background:#fff;color:#000}
-    .corner,.whisper,.net,.gb-form,.more-btn,.trail,footer .stats,nav.inline{display:none}
-    a{color:#000;border-bottom:none}
-    h2{color:#555}
-    .wrap{max-width:none;padding:0}
-    .log{max-height:none;opacity:1}
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@500;600;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/doodles.css">
+<link rel="stylesheet" href="css/stickers.css">
 </head>
-<body>
-<main class="wrap" id="top">
+<body data-tone="light">
+<!--
+   you're reading the source. good instinct.
+   L7 → L1, hand-written. no framework, no build step, no trackers.
+   every sound on this page was generated by tools/make_audio.py.
+      /\_/\
+     ( o.o )  linus, port gi0/24, capability: Z (asleep)
+      > ^ <
+   the doodles are hand-made svg: a nod to fma:b, naruto and black clover.
+   no fan art was copied; it's all original line work. see css/doodles.css.
+-->
 
-  <div class="corner l"><span class="live" aria-hidden="true"></span> <span id="here">kathmandu · —</span></div>
-  <div class="corner r"><a href="cv/Krish-Shrestha-CV.pdf" download>cv ↓</a> <a href="mailto:Krishshrestha768@gmail.com">mail ↗</a> <a href="#guestbook">sign the wall ↓</a></div>
 
-  <!-- hero -->
-  <section class="hero">
-    <div class="hero-top">
-      <div>
-        <h1><span class="k" id="name-k" title="click me, i do something">k</span>rish shrestha<span class="dot">.</span></h1>
-        <p class="tag">systems <b>·</b> networks <b>·</b> kathmandu, nepal</p>
-        <p class="now" id="now">
-          <span><span class="k">now</span><span class="v hot" id="now-doing">reading zabbix triggers</span></span>
-          <span class="sep">/</span>
-          <span><span class="k">mood</span><span class="v" id="now-mood">mildly caffeinated</span></span>
-          <span class="sep">/</span>
-          <span><span class="k">wx</span><span class="v">ktm · cool, foggy, 14°</span></span>
-        </p>
-      </div>
-      <div class="net" aria-hidden="true">
-        <span class="label">/var/log/krish.log</span>
-<pre>   you ──┐                          ┌── switch01
-         └── [ ~~~~ internet ~~~~ ] ─┤      ↕
-                                    └── krish@kathmandu</pre>
-        <span class="pkt" id="pkt">●</span>
-      </div>
-    </div>
+<!-- ══════════ doodle sprite (original ink line art) ══════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.6"/>
+    </filter>
+  </defs>
+  <symbol id="d-shuriken" viewBox="-50 -50 100 100">
+    <path d="M0,-47 Q4,-16 13,-13 Q16,-4 47,0 Q16,4 13,13 Q4,16 0,47 Q-4,16 -13,13 Q-16,4 -47,0 Q-16,-4 -13,-13 Q-4,-16 0,-47Z" fill="currentColor" stroke="none" opacity=".18"/>
+    <path d="M0,-47 Q4,-16 13,-13 Q16,-4 47,0 Q16,4 13,13 Q4,16 0,47 Q-4,16 -13,13 Q-16,4 -47,0 Q-16,-4 -13,-13 Q-4,-16 0,-47Z"/>
+    <circle r="7"/><path d="M0,-30 L0,-18 M30,0 L18,0 M0,30 L0,18 M-30,0 L-18,0" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="d-kunai" viewBox="0 0 40 150">
+    <path d="M20,3 L33,50 L20,60 L7,50Z" fill="currentColor" stroke="none" opacity=".16"/>
+    <path d="M20,3 L33,50 L20,60 L7,50Z M20,8 L20,56"/>
+    <path d="M15,60 L25,60 L25,116 L15,116Z"/>
+    <path d="M15,68 L25,63 M15,76 L25,71 M15,84 L25,79 M15,92 L25,87 M15,100 L25,95 M15,108 L25,103 M15,116 L25,111" stroke-width="1.4"/>
+    <circle cx="20" cy="129" r="11"/>
+  </symbol>
+  <symbol id="d-scroll" viewBox="0 0 150 96">
+    <path style="fill:var(--paperfill,#fbf6ea)" d="M22,16 Q75,10 128,16 L128,80 Q75,86 22,80Z"/>
+    <path d="M22,16 Q75,10 128,16 L128,80 Q75,86 22,80Z"/>
+    <rect x="10" y="8" width="13" height="80" rx="6"/><rect x="127" y="8" width="13" height="80" rx="6"/>
+    <path d="M16,4 L16,8 M16,88 L16,92 M134,4 L134,8 M134,88 L134,92"/>
+    <path d="M38,30 Q60,26 84,30 M38,42 Q58,39 92,42 M38,54 Q56,51 74,54 M38,66 Q52,64 66,66" stroke-width="1.5"/>
+    <circle cx="106" cy="58" r="11" stroke-width="1.6"/><path d="M101,54 L111,62 M111,54 L101,62 M106,51 L106,65" stroke-width="1.3"/>
+  </symbol>
+  <symbol id="d-clover" viewBox="-30 -30 60 60">
+    <path d="M0,0 C-6,-10 -2,-22 0,-24 C2,-22 6,-10 0,0Z M0,0 C10,-6 22,-2 24,0 C22,2 10,6 0,0Z M0,0 C6,10 2,22 0,24 C-2,22 -6,10 0,0Z M0,0 C-10,6 -22,2 -24,0 C-22,-2 -10,-6 0,0Z"/>
+    <path d="M0,0 C-9,-11 -18,-14 -16,-4 M0,0 C11,-9 14,-18 4,-16 M0,0 C9,11 18,14 16,4 M0,0 C-11,9 -14,18 -4,16" stroke-width="1.3"/>
+  </symbol>
+  <symbol id="d-grimoire" viewBox="0 0 120 150">
+    <path style="fill:var(--paperfill,#fbf6ea)" d="M18,12 L102,10 Q108,10 108,16 L108,134 Q108,140 102,140 L18,138Z"/>
+    <path d="M18,12 L102,10 Q108,10 108,16 L108,134 Q108,140 102,140 L18,138Z"/>
+    <path d="M18,12 Q10,13 10,20 L10,132 Q10,139 18,138 M24,12 L24,138" stroke-width="1.6"/>
+    <path d="M90,10 L108,10 L108,28Z M90,140 L108,140 L108,122Z" fill="currentColor" stroke="none" opacity=".5"/>
+    <circle cx="64" cy="70" r="30" stroke-width="1.5"/><circle cx="64" cy="70" r="34" stroke-width="1"/>
+    <use href="#d-clover" x="40" y="46" width="48" height="48"/>
+    <path d="M110,40 l4,-6 l4,6 l-4,6z M4,96 l3,-5 l3,5 l-3,5z M106,104 l2,-4 l2,4 l-2,4z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="d-bolt" viewBox="0 0 60 52">
+    <path d="M4,26 L16,10 L22,30 L34,6 L38,34 L48,18 L56,26" stroke-width="2.6"/>
+  </symbol>
+  <symbol id="d-arrow" viewBox="0 0 60 40">
+    <path d="M56,34 C40,36 26,30 24,20 C22,10 34,8 34,18 C34,30 16,30 6,14"/>
+    <path d="M6,14 L5,25 M6,14 L15,17"/>
+  </symbol>
+  <symbol id="d-alchemy" viewBox="-100 -100 200 200">
+    <circle r="94"/><circle r="62"/><circle r="12"/>
+    <path d="M0,-94 L81.4,47 L-81.4,47Z" stroke-width="1.5"/>
+    <path d="M0.0,-40.0 L17.4,36.0 L-31.3,-24.9 L39.0,8.9 L-39.0,8.9 L31.3,-24.9 L-17.4,36.0 Z" stroke-width="1.6"/>
+  </symbol>
 
-    <nav class="inline">
-      <a href="#do">what i do</a>
-      <a href="#projects">projects</a>
-      <a href="#work">work</a>
-      <a href="#find">contact</a>
-      <a href="#guestbook">wall</a>
-    </nav>
+  <!-- hand seals: simplified, my own drawing -->
+  <symbol id="s-snake" viewBox="0 0 100 120">
+    <path d="M30,120 L33,92 M70,120 L67,92 M28,100 Q50,106 72,100" stroke-width="1.6"/>
+    <path d="M30,92 C20,70 26,46 40,42 L60,42 C74,46 80,70 70,92Z" style="fill:var(--paperfill,#fbf6ea)"/>
+    <path d="M29,52 q5,-14 10,0 q5,-14 10,0 q5,-14 10,0 q5,-14 10,0 q5,-14 10,0" style="fill:var(--paperfill,#fbf6ea)"/>
+    <path d="M36,52 L36,64 M46,52 L46,66 M56,52 L56,66 M66,52 L66,64" stroke-width="1.2"/>
+    <path d="M42,78 Q50,70 58,78 Q50,86 42,78Z" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="s-ram" viewBox="0 0 100 120">
+    <path d="M30,120 L33,94 M70,120 L67,94 M28,102 Q50,108 72,102" stroke-width="1.6"/>
+    <path d="M30,94 C24,76 30,62 42,60 L60,60 C72,62 78,78 70,94Z" style="fill:var(--paperfill,#fbf6ea)"/>
+    <path d="M43,62 L43,16 Q43,9 50,9 Q57,9 57,16 L57,62" style="fill:var(--paperfill,#fbf6ea)"/>
+    <path d="M50,12 L50,30" stroke-width="1.1"/>
+    <path d="M34,30 Q34,26 40,26 L66,28 Q72,29 72,36 L72,50 Q72,56 66,56 L36,56 Q32,56 32,50Z" style="fill:var(--paperfill,#fbf6ea)"/>
+    <path d="M34,37 L71,37 M33,46 L71,46" stroke-width="1.2"/>
+    <path d="M28,34 Q22,40 30,46" stroke-width="1.6"/>
+    <path d="M38,72 Q50,66 62,72 M36,82 Q50,76 64,82" stroke-width="1.2"/>
+  </symbol>
+  <symbol id="s-tiger" viewBox="0 0 100 120">
+    <path d="M30,120 L33,92 M70,120 L67,92 M28,100 Q50,106 72,100" stroke-width="1.6"/>
+    <path d="M40,50 L40,14 Q40,7 45,7 Q50,7 50,14 L50,50 M50,50 L50,14 Q50,7 55,7 Q60,7 60,14 L60,50" style="fill:var(--paperfill,#fbf6ea)"/>
+    <path d="M30,92 C20,72 24,52 36,48 L64,48 C76,52 80,72 70,92Z" style="fill:var(--paperfill,#fbf6ea)"/>
+    <path d="M30,62 q5,-8 10,0 q5,-8 10,0 q5,-8 10,0 q5,-8 10,0" stroke-width="1.3"/>
+    <path d="M38,80 Q50,70 62,76 M40,74 Q52,66 64,82" stroke-width="1.6"/>
+  </symbol>
+  <symbol id="d-ramen" viewBox="0 0 120 100">
+    <path d="M44,8 Q40,20 46,30 M58,4 Q54,18 60,28 M72,8 Q68,20 74,30" stroke-width="1.4" opacity=".7"/>
+    <path d="M10,48 L110,48 Q106,82 76,90 L44,90 Q14,82 10,48Z" style="fill:var(--paperfill,#fbf6ea)"/>
+    <path d="M40,90 L80,90 L76,96 L44,96Z"/>
+    <path d="M20,60 L100,60" stroke-width="1.2"/>
+    <path d="M24,68 l8,-8 l8,8 l8,-8 l8,8 l8,-8 l8,8 l8,-8 l8,8 l8,-8" stroke-width="1.1"/>
+    <path d="M18,48 Q30,40 40,48 Q52,38 62,48 Q74,40 84,48" stroke-width="1.4"/>
+    <circle cx="88" cy="42" r="8" style="fill:var(--paperfill,#fbf6ea)"/><path d="M84,42 q4,-4 8,0 q-4,4 -6,1" stroke-width="1.1"/>
+    <path d="M70,2 L104,50 M80,0 L110,46" stroke-width="2"/>
+  </symbol>
+  <symbol id="d-headband" viewBox="0 0 220 70">
+    <path d="M4,30 Q60,20 110,24 Q160,20 216,30 L216,50 Q160,40 110,44 Q60,40 4,50Z" fill="currentColor" stroke="none" opacity=".35"/>
+    <path d="M4,30 Q60,20 110,24 Q160,20 216,30 M4,50 Q60,40 110,44 Q160,40 216,50 M216,30 L230,58 M216,50 L224,66"/>
+    <rect x="70" y="14" width="80" height="42" rx="5" style="fill:var(--paperfill,#fbf6ea)"/>
+    <circle cx="76" cy="20" r="1.6" fill="currentColor"/><circle cx="144" cy="20" r="1.6" fill="currentColor"/>
+    <circle cx="76" cy="50" r="1.6" fill="currentColor"/><circle cx="144" cy="50" r="1.6" fill="currentColor"/>
+    <path d="M92,24 L128,24 M92,30 L128,30 M92,36 L128,36 M92,42 L128,42 M92,48 L128,48" stroke-width="1.6"/>
+    <circle cx="110" cy="36" r="5" style="fill:var(--paperfill,#fbf6ea)"/>
+  </symbol>
+  <symbol id="d-burst" viewBox="-100 -60 200 120">
+    <path fill="currentColor" stroke="none" d="M0,-56 L14,-30 L52,-50 L40,-18 L96,-22 L56,0 L92,26 L42,20 L48,56 L12,30 L-6,58 L-18,28 L-56,52 L-44,16 L-96,18 L-56,-6 L-90,-34 L-40,-24 L-48,-56 L-14,-32Z"/>
+  </symbol>
+</svg>
 
-    <p class="lede">
-      hi, i&apos;m krish. i work on the <em>quiet side of the internet</em> — systems, networks, the small wires behind the ceiling tiles — and i like it best when nothing is on fire and nobody notices.
-    </p>
-    <p class="lede quiet">
-      what i want is simple: <em>a career in systems and networking</em>, built the slow way — by doing real work, breaking real things, and getting a little better at both every week. linux that stays up, networks that route themselves out of trouble, and the quiet discipline of keeping it all running for people who&apos;ll never know you did.
-    </p>
+<a class="skip" href="#l6">skip to content</a>
 
-    <div class="whoami" id="whoami">
-      <span class="prompt">krish@kathmandu:~$</span> whoami
-      <span class="out">
-<b>krish shrestha</b>, 22, kathmandu.
-<span class="m"># role.......:</span> systems &amp; network intern, datahub
-<span class="m"># studying...:</span> bsc (hons) computer networking &amp; it security
-<span class="m"># building...:</span> luminet — multi-vendor network automation
-<span class="m"># pets.......:</span> 1 cat, senior sysadmin (see source)
-<span class="m"># opinions...:</span> strong, about dhcp
-      </span>
-    </div>
-  </section>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="qr" aria-labelledby="qr-h"><button class="qr-x" type="button" aria-label="close">×</button><div class="qr-body"></div></dialog>
+<div id="impact" aria-hidden="true"><div class="lines"></div><div class="boom"><svg class="dd" viewBox="-100 -60 200 120"><use href="#d-burst" x="-100" y="-60" width="200" height="120"/></svg><b>ドン!</b></div></div>
 
-  <!-- what i do -->
-  <section id="do">
-    <h2>what i actually do <span class="aside">(roughly in order of how often)</span></h2>
-    <div class="prose">
-      <p><b>day to day:</b> linux boxes (ubuntu, rocky, the occasional fedora), docker behind apache reverse proxies, zabbix watching everything, fortigate rules and nat, lamp stacks with mysqldump on a cron, nfs and lvm across a small herd of servers.</p>
-      <p><b>on the network side:</b> tcp/ip, dns, dhcp, vlans, subnetting, vpn, nat, layer 1 and 2 triage — the kind where you&apos;re in a dropped ceiling with a flashlight, reading a label that says <span class="q">&quot;do not remove.&quot;</span></p>
-      <p><b>for automation:</b> python, ansible as the glue, django when a web ui earns its keep, git for everything, docker where it helps. the aws side is certified (foundations, architecting, operations, security) and actually getting used on <a href="#luminet">luminet</a>.</p>
-      <p><b>security:</b> nmap, wireshark, burp, metasploit, bettercap, volatility 3, mitre att&amp;ck, vapt, dvwa. i think blue-team first but you only get good at it by spending time on the other side of the glass.</p>
-      <p class="m">monitoring tool of choice: <span style="color:var(--fg)">zabbix</span>. also: the tab i keep open &quot;just in case.&quot; everyone has one.</p>
-    </div>
-  </section>
-
-  <!-- projects -->
-  <section id="projects">
-    <h2>things i&apos;ve built <span class="aside">(three worth talking about)</span><span class="count">03</span></h2>
-
-    <article class="thing" id="luminet">
-      <div class="top">
-        <span class="name">luminet</span>
-        <span class="when">2025 — ongoing</span>
-        <span class="spark">the main event</span>
-      </div>
-      <p>a web-based network automation toolkit built with <b>django</b> and <b>ansible</b>, made to simplify and automate network device configuration. a role-based interface (admin / operator / viewer) for vlan creation, access port config, device backup, and config rollback across <b>cisco ios</b>, <b>arista eos</b>, and <b>mikrotik routeros</b> — all simulated in gns3 while it grows up.</p>
-      <p class="m">ansible playbooks trigger straight from the django backend. every job is logged, config backups are encrypted with fernet (aes-128) and pushed to a github repo, and gmail smtp handles email notifications. approval workflow, task scheduling, real-time notifications, immutable audit log — a small, secure automation platform for educational and small-scale networks.</p>
-      <button class="more-btn" data-toggle="log-luminet">if you&apos;re curious <span class="chev">↓</span></button>
-      <div class="log" id="log-luminet">
-<pre>$ ansible-playbook -i inventory/ vlan-push.yml --limit core-*
-<span class="m">PLAY [core-*] **************************************************</span>
-TASK [gather vendor facts] .......................... <span class="ok">ok</span>
-TASK [cisco_ios : create vlan 42] ................... <span class="ok">changed</span>
-TASK [arista_eos : create vlan 42] .................. <span class="ok">changed</span>
-TASK [mikrotik_routeros : create vlan 42] ........... <span class="ok">changed</span>
-TASK [audit : write job record] ..................... <span class="ok">ok</span>
-<span class="m">PLAY RECAP *****************************************************</span>
-core-sw-01   : ok=4  changed=1  <span class="warn">rescued=0</span>  failed=0
-core-sw-02   : ok=4  changed=1  <span class="warn">rescued=0</span>  failed=0
-mkt-edge-01  : ok=4  changed=1  <span class="warn">rescued=0</span>  failed=0
-<span class="m"># 3 switches. 1 vlan. 0 ssh sessions. friday, saved.</span></pre>
-      </div>
-    </article>
-
-    <article class="thing" id="memforensics">
-      <div class="top">
-        <span class="name">memory forensics of fileless malware</span>
-        <span class="when">2025 · final year</span>
-        <span class="spark">volatility 3 doing real work</span>
-      </div>
-      <p>injected a meterpreter payload into <code>spoolsv.exe</code> in a controlled win10 lab (process hollowing), escalated to <code>NT AUTHORITY\SYSTEM</code>, then pulled the memory image apart with volatility 3 looking for suspicious regions, weird parent-child chains, and a c2 channel quietly chatting over tcp/443.</p>
-      <p class="m">i also catalogued what the attacker tried to hide: ntfs timestomping, registry hive exfil, cleared event logs, deleted-file recovery via autopsy. ram remembers what disk forgets.</p>
-      <button class="more-btn" data-toggle="log-mem">a sample of the finding <span class="chev">↓</span></button>
-      <div class="log" id="log-mem">
-<pre>$ vol -f mem.raw windows.malfind
-<span class="m">Process     PID   Protection   Tag   Hexdump</span>
-spoolsv.exe 1428  PAGE_EXECUTE_READWRITE  Vad   <span class="warn">4d 5a 90 00 ..  MZ.....</span>
-spoolsv.exe 1428  PAGE_EXECUTE_READWRITE  Vad   <span class="warn">50 45 00 00 ..  PE..</span>
-<span class="m"># spooler subsystem is not supposed to host a PE. huh.</span>
-$ vol -f mem.raw windows.netscan | grep 443
-<span class="warn">TCPv4  10.0.2.15:49871 → 185.xx.xx.xx:443  ESTABLISHED  spoolsv.exe(1428)</span>
-<span class="m"># the spooler does not print things to the internet, friend.</span></pre>
-      </div>
-    </article>
-
-    <article class="thing" id="arp">
-      <div class="top">
-        <span class="name">arp spoofing lab</span>
-        <span class="when">2024</span>
-        <span class="spark">classic, still mean</span>
-      </div>
-      <p>classic MITM on a flat network: poison the arp table, sit in the middle, collect the plaintext credentials people still send in 2024. then put dynamic arp inspection and a snort IDS in front of it and watch the same attack bounce off.</p>
-      <p class="tiny">// turns out &quot;trust&quot; is not a protocol.</p>
-    </article>
-  </section>
-
-  <!-- work + find-me as a two-col band on desktop -->
-  <div class="two">
-    <section id="work">
-      <h2>where i&apos;ve been</h2>
-      <div class="cv">
-        <div class="row">
-          <div class="when">jan 2026 — now</div>
-          <div><b>systems &amp; network trainee</b> <span class="co">· datahub pvt. ltd.</span>
-            <span class="note">docker + apache reverse proxy, zabbix across multiple hosts, fortigate rules and nat, lamp stacks with scheduled mysqldump backups, nfs/lvm across a small fleet.</span>
-          </div>
-        </div>
-        <div class="row">
-          <div class="when">jul — oct 2025</div>
-          <div><b>offensive security intern</b> <span class="co">· inred labs</span>
-            <span class="note">full vapt cycle — recon, scanning, exploitation, reporting. smb / rdp / suid escalation in a lab. osint, cve triage, cvss scoring.</span>
-          </div>
-        </div>
-        <div class="row">
-          <div class="when">aug — nov 2024</div>
-          <div><b>networking &amp; IT support intern</b> <span class="co">· dusit princess nepal</span>
-            <span class="note">vlans and segmentation on a live hotel network. l1/l2 triage at odd hours. packet tracer dry-runs before touching production.</span>
-          </div>
-        </div>
-        <div class="row">
-          <div class="when">2023 — now</div>
-          <div><b>BSc (Hons) computer networking &amp; IT security</b> <span class="co">· islington college / london met</span>
-            <span class="note">kamalpokhari, kathmandu.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="find">
-      <h2>how to find me <span class="aside">(traceroute-style, fastest first)</span></h2>
-      <div class="find">
-        <span class="h">1 ▸</span>
-        <span class="w">email — anything real</span>
-        <span class="v"><a href="mailto:Krishshrestha768@gmail.com">Krishshrestha768@gmail.com</a><span class="ms">~4 h</span></span>
-
-        <span class="h">2 ▸</span>
-        <span class="w">github — actual work</span>
-        <span class="v"><a href="https://github.com/gitgudKrish" target="_blank" rel="noopener">github.com/krishshrestha</a><span class="ms">~1 d</span></span>
-
-        <span class="h">3 ▸</span>
-        <span class="w">linkedin — if you must</span>
-        <span class="v"><a href="https://linkedin.com/in/krishshrestha768/" target="_blank" rel="noopener">/in/krishshrestha768</a><span class="ms">~2 d</span></span>
-
-        <span class="h">4 ▸</span>
-        <span class="w">personal site</span>
-        <span class="v"><a href="https://shresthakrish.com.np" target="_blank" rel="noopener">shresthakrish.com.np</a><span class="ms">—</span></span>
-
-        <span class="h">5 ▸</span>
-        <span class="w">in person</span>
-        <span class="v">gokarna, kathmandu · UTC+5:45<span class="ms">—</span></span>
-      </div>
-    </section>
+<header id="bar">
+  <a class="brand" href="#l7" aria-label="Krish Shrestha, back to top">krish<span>.sh</span></a>
+  <nav class="lnav" aria-label="layers">
+    <a href="#l7" data-l="7"><b>7</b><span>application</span></a>
+    <a href="#l6" data-l="6"><b>6</b><span>presentation</span></a>
+    <a href="#l5" data-l="5"><b>5</b><span>session</span></a>
+    <a href="#l4" data-l="4"><b>4</b><span>transport</span></a>
+    <a href="#l3" data-l="3"><b>3</b><span>network</span></a>
+    <a href="#l2" data-l="2"><b>2</b><span>data link</span></a>
+    <a href="#l1" data-l="1"><b>1</b><span>physical</span></a>
+  </nav>
+  <div class="bar-r">
+    <button id="snd" class="pill" aria-pressed="false" title="sound (s)">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl">sound off</span>
+    </button>
+    <a class="pill stk-pill" href="#book" id="stk-pill" title="sticker book"><span class="stk-star" aria-hidden="true">✦</span><span id="stk-n">0</span>/<span id="stk-of">8</span><span class="lbl">&nbsp;stickers</span></a>
+    <a class="pill ico" id="bar-in" href="#" target="_blank" rel="noopener" aria-label="linkedin" title="linkedin"></a>
+    <a class="pill ico" id="bar-gh" href="#" target="_blank" rel="noopener" aria-label="github" title="github"></a>
+    <button class="pill qr-btn" type="button" data-qr title="the 30-second version (q)">⚡<span class="lbl">&nbsp;30-sec version</span></button>
+    <a class="pill solid" href="cv/Krish-Shrestha-CV.pdf" download>cv ↓</a>
   </div>
+</header>
 
-  <!-- guestbook -->
-  <section id="guestbook">
-    <h2>sign the wall <span class="aside">(one line, anonymous, lives in your browser)</span></h2>
-    <div class="gb">
-      <ul class="gb-list" id="gb-list">
-        <li><span class="who">a cat</span><span class="what">i walked on this keyboard in 2025. sorry.</span></li>
-        <li><span class="who">a stranger</span><span class="what">i came for the network automation, stayed for the cat.</span></li>
-        <li><span class="who">future-you</span><span class="what">remember to back up the vlan config before tuesday</span></li>
-      </ul>
-      <form class="gb-form" id="gb-form" autocomplete="off">
-        <span class="p">&gt;</span>
-        <input id="gb-input" name="msg" maxlength="120" placeholder="leave a mark. max 120 chars. no one sees it but you." aria-label="guestbook entry" />
-        <span class="hint"><kbd>↵</kbd></span>
-      </form>
+<!-- live packet: side panel on big screens, a pop-over / bottom sheet everywhere else (opened from #mpk) -->
+<aside id="packet" aria-label="your packet, as it is encapsulated">
+  <div class="pk-head"><span>your packet</span><span id="pk-bytes" class="mono">0 B</span><button class="pk-x" type="button" aria-label="close the packet view">×</button></div>
+  <div class="pk">
+    <div class="f" data-l="2">
+      <div class="fl"><b>L2 · ethernet II</b><span>dst 4b:52:49:53:48:00 · src your-nic · 0x0800</span></div>
+      <div class="f" data-l="3">
+        <div class="fl"><b>L3 · ipv4</b><span>you → 27.7172°N 85.3240°E · ttl 64</span></div>
+        <div class="f" data-l="4">
+          <div class="fl"><b>L4 · tcp</b><span id="pk-tcp">51515 → 443 · seq 1 · psh ack</span></div>
+          <div class="f" data-l="5">
+            <div class="fl"><b>L5 · session</b><span id="pk-sess">id 0x0000 · established</span></div>
+            <div class="f" data-l="6">
+              <div class="fl"><b>L6 · tls 1.3 / utf-8</b><span>encoded + encrypted</span></div>
+              <div class="f on" data-l="7">
+                <div class="fl"><b>L7 · http</b><span>POST /hello · host krish.sh</span></div>
+                <div class="payload" id="pk-payload"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fl fcs"><b>fcs</b><span id="pk-fcs" class="mono">crc32 0x00000000</span></div>
     </div>
-  </section>
+  </div>
+  <div class="pk-bits" aria-hidden="true"><div id="pk-bits"></div></div>
+  <div class="pk-foot" id="pk-status">layer 7 · write your payload</div>
+</aside>
 
-  <footer>
-    <div class="row">
-      <div>© 2026 · krish shrestha</div>
-      <div class="colophon">
-        typeset in <b>ibm plex mono</b>. hand-written in one html file. no trackers, no cookies, no analytics, no newsletter popup. press <kbd>?</kbd> for shortcuts.
+<!-- live packet: compact control. a dock on the right (laptops) or a pill at the bottom (phones) -->
+<button id="mpk" type="button" aria-controls="packet" aria-expanded="false" aria-label="show your packet">
+  <span class="mpk-l">pdu</span>
+  <span class="mpk-dots"><i data-l="7">7</i><i data-l="6">6</i><i data-l="5">5</i><i data-l="4">4</i><i data-l="3">3</i><i data-l="2">2</i><i data-l="1">1</i></span>
+  <span class="mpk-s" id="mpk-s">data · 0 B</span>
+</button>
+
+<main>
+
+<!-- ══════════ L7 APPLICATION ══════════ -->
+<section class="layer" id="l7" data-l="7" data-tone="light" data-pdu="data">
+  <div class="rail"><span class="rn">7</span><span class="rname">application</span><span class="rpdu">pdu: data</span></div>
+  <div class="content hero">
+  <div class="manga">
+
+    <!-- panel 1: chapter title page -->
+    <div class="panel p-title">
+      <div class="speed" aria-hidden="true"></div>
+      <div class="tcircle" aria-hidden="true">
+        <svg class="dd" viewBox="-100 -100 200 200" filter="url(#ink)">
+          <defs><path id="ring" d="M0,-88 A88,88 0 1,1 -0.1,-88"/></defs>
+          <circle class="draw" r="96" pathLength="1"/>
+          <circle class="draw" r="80" pathLength="1" style="--d:1"/>
+          <text><textPath href="#ring">EQUIVALENT EXCHANGE · BYTES IN = BYTES OUT · L7 → L1 · KATHMANDU ·</textPath></text>
+          <path class="draw" pathLength="1" style="--d:2" d="M0,-80 L69.3,40 L-69.3,40Z" stroke-width="1.6"/>
+          <circle class="draw" r="62" pathLength="1" style="--d:3"/>
+          <path class="draw" pathLength="1" style="--d:4" d="M0.0,-40.0 L17.4,36.0 L-31.3,-24.9 L39.0,8.9 L-39.0,8.9 L31.3,-24.9 L-17.4,36.0 Z" stroke-width="1.7"/>
+          <circle class="draw" r="14" pathLength="1" style="--d:5"/>
+          <circle class="draw" r="4" pathLength="1" style="--d:6"/>
+          <g class="nd">
+            <g transform="translate(0,-62)"><circle class="draw paper" r="8" pathLength="1" style="--d:6"/><text>7</text></g>
+            <g transform="translate(48.5,-38.7)"><circle class="draw paper" r="8" pathLength="1" style="--d:6"/><text>6</text></g>
+            <g transform="translate(60.4,13.8)"><circle class="draw paper" r="8" pathLength="1" style="--d:6"/><text>5</text></g>
+            <g transform="translate(26.9,55.9)"><circle class="draw paper" r="8" pathLength="1" style="--d:6"/><text>4</text></g>
+            <g transform="translate(-26.9,55.9)"><circle class="draw paper" r="8" pathLength="1" style="--d:6"/><text>3</text></g>
+            <g transform="translate(-60.4,13.8)"><circle class="draw paper" r="8" pathLength="1" style="--d:6"/><text>2</text></g>
+            <g transform="translate(-48.5,-38.7)"><circle class="draw paper" r="8" pathLength="1" style="--d:6"/><text>1</text></g>
+          </g>
+        </svg>
+      </div>
+      <p class="cap cap-tl mono" id="req">GET / HTTP/1.1 · host: krish.sh</p>
+      <p class="chap" aria-hidden="true"><span class="jp">第一話</span></p>
+      <p class="chap-en mono">chapter 01 · <b>down the stack</b></p>
+      <h1 class="name" aria-label="Krish Shrestha">
+        <span class="drop" aria-hidden="true">Krish</span><span class="drop two" aria-hidden="true">Shrestha</span>
+        <svg class="swash" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M8,70 C60,40 160,30 300,38 C430,44 520,40 592,22 C560,60 470,86 330,92 C200,98 90,104 20,96 C40,86 30,80 8,70Z"/></svg>
+      </h1>
+      <p class="role"><span class="tag">cloud security &amp; networking</span><span class="tag ghost">kathmandu, nepal</span></p>
+      <p class="hero-now">security research &amp; validation at <b>SecureIQ Lab</b> · SD-WAN, ZTNA, network automation</p>
+      <nav class="hero-links" id="hero-links" aria-label="contact and profiles"></nav>
+    </div>
+
+    <!-- panel 2: home -->
+    <div class="panel p-ktm">
+      <svg class="dd stupa" viewBox="0 0 200 140" filter="url(#ink)" aria-hidden="true">
+        <path d="M0,96 L22,70 L34,80 L58,48 L72,62 L84,54" stroke-width="1.3" opacity=".45"/>
+        <path d="M116,54 L130,40 L146,58 L162,44 L182,66 L200,58" stroke-width="1.3" opacity=".45"/>
+        <path d="M100,24 Q60,70 4,54 M100,24 Q140,70 196,54" stroke-width="1"/>
+        <rect x="87.8" y="32.6" width="8" height="10" style="fill:#3d6fe0" stroke-width="1.1"/>
+        <rect x="79.4" y="39.9" width="8" height="10" style="fill:#f4f1ea" stroke-width="1.1"/>
+        <rect x="70.6" y="46.0" width="8" height="10" style="fill:#e0483a" stroke-width="1.1"/>
+        <rect x="61.4" y="50.9" width="8" height="10" style="fill:#2f9e6e" stroke-width="1.1"/>
+        <rect x="52.0" y="54.5" width="8" height="10" style="fill:#e8b317" stroke-width="1.1"/>
+        <rect x="42.2" y="56.9" width="8" height="10" style="fill:#3d6fe0" stroke-width="1.1"/>
+        <rect x="32.2" y="58.0" width="8" height="10" style="fill:#f4f1ea" stroke-width="1.1"/>
+        <rect x="21.8" y="57.9" width="8" height="10" style="fill:#e0483a" stroke-width="1.1"/>
+        <rect x="11.0" y="56.6" width="8" height="10" style="fill:#2f9e6e" stroke-width="1.1"/>
+        <rect x="104.2" y="32.6" width="8" height="10" style="fill:#3d6fe0" stroke-width="1.1"/>
+        <rect x="112.6" y="39.9" width="8" height="10" style="fill:#f4f1ea" stroke-width="1.1"/>
+        <rect x="121.4" y="46.0" width="8" height="10" style="fill:#e0483a" stroke-width="1.1"/>
+        <rect x="130.6" y="50.9" width="8" height="10" style="fill:#2f9e6e" stroke-width="1.1"/>
+        <rect x="140.0" y="54.5" width="8" height="10" style="fill:#e8b317" stroke-width="1.1"/>
+        <rect x="149.8" y="56.9" width="8" height="10" style="fill:#3d6fe0" stroke-width="1.1"/>
+        <rect x="159.8" y="58.0" width="8" height="10" style="fill:#f4f1ea" stroke-width="1.1"/>
+        <rect x="170.2" y="57.9" width="8" height="10" style="fill:#e0483a" stroke-width="1.1"/>
+        <rect x="181.0" y="56.6" width="8" height="10" style="fill:#2f9e6e" stroke-width="1.1"/>
+        <path d="M30,128 L170,128 M40,128 L40,118 L160,118 L160,128"/>
+        <path d="M46,118 Q100,46 154,118" style="fill:var(--paperfill,#fbf6ea)"/>
+        <path d="M86,74 L114,74 L114,60 L86,60Z" style="fill:var(--paperfill,#fbf6ea)"/>
+        <path d="M89,67 q4,-4 8,0 q-4,3 -8,0 M103,67 q4,-4 8,0 q-4,3 -8,0" stroke-width="1.3"/>
+        <circle cx="93" cy="67" r="1" fill="currentColor"/><circle cx="107" cy="67" r="1" fill="currentColor"/>
+        <path d="M100,70 q-2,2 0,3" stroke-width="1.1"/>
+        <path d="M90,60 L96,26 L104,26 L110,60" style="fill:var(--paperfill,#fbf6ea)"/>
+        <path d="M91,54 L109,54 M92,48 L108,48 M93,42 L107,42 M94,36 L106,36 M95,31 L105,31" stroke-width="1"/>
+        <path d="M92,26 Q100,18 108,26 M100,18 L100,10" /><circle cx="100" cy="9" r="2" fill="currentColor"/>
+        <path d="M58,104 q6,-2 12,0 M130,104 q6,-2 12,0" stroke-width="1" opacity=".6"/>
+      </svg>
+      <p class="cap cap-bl mono"><span class="live"><i></i>online in kathmandu · <span id="npt">--:--</span> npt</span></p>
+    </div>
+
+    <!-- panel 3: talk -->
+    <div class="panel p-talk">
+      <p class="sfx in" aria-hidden="true">ドキッ</p>
+      <div class="balloon">
+        <p class="lede"><strong>This site is built like the network stack.</strong> Write me a message, scroll, and watch it get wrapped layer by layer until it lands in my inbox.</p>
+      </div>
+      <label class="composer" for="payload">
+        <span class="c-k mono">you &gt;</span>
+        <input id="payload" maxlength="140" spellcheck="false" autocomplete="off" aria-describedby="payload-help">
+        <span class="c-n mono" id="payload-n">0 B</span>
+      </label>
+      <p class="help mono" id="payload-help">this ends up in my inbox at layer 1.</p>
+      <div class="hero-cta">
+        <button class="btn" type="button" data-qr>⚡ the 30-second version</button>
+        <a class="btn ghost" href="#l6">scroll the stack <span aria-hidden="true">↓</span></a>
+        <button class="btn ghost snd-mini" id="snd-cta" type="button"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl">turn on sound</span></button>
       </div>
     </div>
-    <div class="stats">
-      visits <span id="count">#1</span> <span class="sep">·</span>
-      first seen <span id="first-seen">today</span> <span class="sep">·</span>
-      built with <span>html</span>, <span>css</span>, <span>patience</span>
+
+    <!-- panel 4: hand seals (try them) -->
+    <div class="panel p-seal">
+      <p class="cap cap-tl mono">secret technique · 3 seals</p>
+      <div class="seals" role="group" aria-label="hand seals">
+        <button class="seal" type="button" data-seal="snake" aria-label="snake seal"><svg class="dd" viewBox="0 0 100 120" filter="url(#ink)"><use href="#s-snake"/></svg><b>巳</b><span>snake</span></button>
+        <button class="seal" type="button" data-seal="ram" aria-label="ram seal"><svg class="dd" viewBox="0 0 100 120" filter="url(#ink)"><use href="#s-ram"/></svg><b>未</b><span>ram</span></button>
+        <button class="seal" type="button" data-seal="tiger" aria-label="tiger seal"><svg class="dd" viewBox="0 0 100 120" filter="url(#ink)"><use href="#s-tiger"/></svg><b>寅</b><span>tiger</span></button>
+      </div>
+      <p class="seal-out mono" id="seal-out" aria-live="polite">form the seals: <b>snake → ram → tiger</b></p>
     </div>
-  </footer>
+
+  </div>
+  </div>
+</section>
+
+<!-- ══════════ L6 PRESENTATION ══════════ -->
+<section class="layer" id="l6" data-l="6" data-tone="light" data-pdu="data">
+  <div class="rail"><span class="rn">6</span><span class="rname">presentation</span><span class="rpdu">pdu: data</span><svg class="dd sigil bob" viewBox="0 0 150 96" aria-hidden="true" filter="url(#ink)"><use href="#d-scroll"/></svg></div>
+  <div class="content">
+    <p class="kicker mono rv">L6 · how this gets presented</p>
+    <p class="sfx l" aria-hidden="true">シーン</p>
+    <h2 class="big rv">I work on the <em>quiet side</em> of the internet.</h2>
+    <div class="two">
+      <div class="rv">
+        <p class="body">I test the security that sits between users and the cloud: <strong>SD-WAN, SSE and ZTNA</strong> at SecureIQ Lab. Next stop: <strong>cloud security architect</strong>, and one day securing Nepal's public-sector systems.</p>
+      </div>
+      <div class="encode rv" aria-label="your payload, encoded">
+        <div class="enc-h mono"><span>your payload, encoded</span><span>utf-8</span></div>
+        <div class="hexgrid mono" id="hexgrid"></div>
+        <div class="enc-h mono"><span>base64</span></div>
+        <div class="b64 mono" id="b64"></div>
+      </div>
+    </div>
+    <div class="whoami rv">
+      <div class="wh-h mono">krish@kathmandu:~$ whoami --format=yaml</div>
+      <dl id="whoami" class="mono"></dl>
+    </div>
+    <p class="note after rv">my ninja way: keep it running, keep it quiet, <u>never skip the docs.</u></p>
+  </div>
+</section>
+
+<!-- ══════════ L5 SESSION ══════════ -->
+<section class="layer" id="l5" data-l="5" data-tone="light" data-pdu="data">
+  <div class="rail"><span class="rn">5</span><span class="rname">session</span><span class="rpdu">pdu: data</span><svg class="dd sigil" viewBox="0 0 80 150" aria-hidden="true" filter="url(#ink)"><use href="#d-kunai" x="0" width="40" height="150" transform="rotate(-14 20 75)"/><use href="#d-kunai" x="40" width="40" height="150" transform="rotate(14 60 75)"/></svg></div>
+  <div class="content">
+    <p class="kicker mono rv">L5 · sessions i've held</p>
+    <p class="sfx" aria-hidden="true">ギュッ</p>
+    <h2 class="big rv">Every job is a session. <em>One</em> is still open.</h2>
+    <div class="sess-wrap">
+      <svg class="handshake rv" viewBox="0 0 220 260" aria-label="three-way handshake between krish and the industry">
+        <text x="20" y="18">krish</text><text x="200" y="18" text-anchor="end">industry</text>
+        <line class="pole" x1="30" y1="28" x2="30" y2="250"/><line class="pole" x1="190" y1="28" x2="190" y2="250"/>
+        <g class="hs" style="--i:0"><line x1="30" y1="50" x2="190" y2="90"/><text x="110" y="62" text-anchor="middle">SYN · 2023</text></g>
+        <g class="hs" style="--i:1"><line x1="190" y1="110" x2="30" y2="150"/><text x="110" y="122" text-anchor="middle">SYN-ACK · 2024</text></g>
+        <g class="hs" style="--i:2"><line x1="30" y1="170" x2="190" y2="210"/><text x="110" y="182" text-anchor="middle">ACK · 2026</text></g>
+        <g class="hs est" style="--i:3"><text x="110" y="244" text-anchor="middle">ESTABLISHED</text></g>
+      </svg>
+      <ol class="sessions" id="sessions"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ L4 TRANSPORT ══════════ -->
+<section class="layer" id="l4" data-l="4" data-tone="dark" data-pdu="segment">
+  <div class="rail"><span class="rn">4</span><span class="rname">transport</span><span class="rpdu">pdu: segment</span><svg class="dd sigil spin" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#d-shuriken" x="-50" y="-50" width="100" height="100"/></svg></div>
+  <div class="content">
+    <p class="kicker mono rv">L4 · segments delivered</p>
+    <p class="sfx l" aria-hidden="true">シュッ</p>
+    <div class="thrown" aria-hidden="true"><svg class="dd" viewBox="-50 -50 100 100"><use href="#d-shuriken" x="-50" y="-50" width="100" height="100"/></svg></div>
+    <h2 class="big rv">Things I've built, <em>delivered reliably.</em></h2>
+    <p class="stat mono rv" id="seg-stat"></p>
+    <div id="segments"></div>
+  </div>
+</section>
+
+<!-- ══════════ L3 NETWORK ══════════ -->
+<section class="layer" id="l3" data-l="3" data-tone="dark" data-pdu="packet">
+  <div class="rail"><span class="rn">3</span><span class="rname">network</span><span class="rpdu">pdu: packet</span><svg class="dd sigil spin" style="animation-duration:40s" viewBox="-100 -100 200 200" aria-hidden="true" filter="url(#ink)"><use href="#d-alchemy" x="-100" y="-100" width="200" height="200"/></svg></div>
+  <div class="content">
+    <p class="kicker mono rv">L3 · how i route problems</p>
+    <p class="sfx" aria-hidden="true">ピカッ</p>
+    <h2 class="big rv">My skills, as a <em>routing table.</em></h2>
+    <div class="rib rv">
+      <form class="rib-q mono" id="rib-q" autocomplete="off">
+        <label for="rib-in">krish# ip route get</label>
+        <input id="rib-in" placeholder="ansible" spellcheck="false" list="rib-sugg">
+        <datalist id="rib-sugg"></datalist>
+        <span class="rib-try">try: <button type="button">ztna</button><button type="button">zabbix</button><button type="button">ansible</button><button type="button">volatility</button><button type="button">dhcp</button></span>
+      </form>
+      <p class="rib-out mono" id="rib-out" aria-live="polite">krish# show ip route</p>
+      <div class="rib-legend mono"><span><b class="c-C">C</b> connected: what i do at secureiq now</span><span><b class="c-O">O</b> ospf: learned on the job</span><span><b class="c-A">A</b> automation: what luminet runs on</span><span><b class="c-S">S</b> static: labs &amp; projects</span></div>
+      <div class="rib-table mono" role="table" aria-label="skills routing table" id="rib"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ L2 DATA LINK ══════════ -->
+<section class="layer" id="l2" data-l="2" data-tone="dark" data-pdu="frame">
+  <div class="rail"><span class="rn">2</span><span class="rname">data link</span><span class="rpdu">pdu: frame</span><svg class="dd sigil bob" viewBox="-30 -30 60 60" aria-hidden="true" filter="url(#ink)"><use href="#d-clover" x="-30" y="-30" width="60" height="60"/></svg></div>
+  <div class="content">
+    <p class="kicker mono rv">L2 · directly connected</p>
+    <h2 class="big rv">Who's on <em>my segment.</em></h2>
+    <p class="sfx l" aria-hidden="true">パラッ</p>
+    <p class="note r rv">my grimoire. <u>still filling the pages.</u></p>
+    <p class="body rv">Education, training and everywhere I've plugged in, discovered over LLDP. Hover or tap a lit port.</p>
+    <svg class="dd grim" viewBox="0 0 120 150" aria-hidden="true" filter="url(#ink)"><use href="#d-grimoire"/></svg>
+    <div class="switch rv" id="switch" aria-label="switch front panel">
+      <div class="sw-brand mono"><span>KS-2400 · core-sw-krish</span><span class="sw-leds"><i></i><i></i><i></i></span></div>
+      <div class="sw-ports" id="ports"></div>
+      <div class="sw-sfp" id="sfps"></div>
+    </div>
+    <pre class="lldp mono rv" id="lldp" aria-live="polite"></pre>
+  </div>
+</section>
+
+<!-- ══════════ L1 PHYSICAL ══════════ -->
+<section class="layer" id="l1" data-l="1" data-tone="dark" data-pdu="bits">
+  <div class="rail"><span class="rn">1</span><span class="rname">physical</span><span class="rpdu">pdu: bits</span><svg class="dd sigil bob" viewBox="0 0 60 52" aria-hidden="true"><use href="#d-bolt"/></svg></div>
+  <div class="content">
+    <p class="kicker mono rv">L1 · the actual wire</p>
+    <p class="sfx" aria-hidden="true">バチバチ</p>
+    <h2 class="big rv">Put it on <em>the copper.</em></h2>
+    <p class="note rv">no magic down here. just copper, and <u>never giving up on a packet.</u></p>
+    <div class="wire rv" aria-hidden="true"><div class="wire-core"></div>
+      <svg class="dd zap" viewBox="0 0 60 52" style="left:12%"><use href="#d-bolt"/></svg>
+      <svg class="dd zap b" viewBox="0 0 60 52" style="left:47%"><use href="#d-bolt"/></svg>
+      <svg class="dd zap c" viewBox="0 0 60 52" style="left:78%"><use href="#d-bolt"/></svg><div class="wire-bits mono" id="wire-bits"></div></div>
+    <div class="l1-grid">
+      <div class="rj rv">
+        <p class="rj-h mono">pinout · t568b</p>
+        <ol class="pins" id="pins"></ol>
+      </div>
+      <div class="tx rv">
+        <p class="body">Your <strong id="tx-bytes">0 bytes</strong>, wrapped in six headers and checksummed. One button left.</p>
+        <blockquote class="tx-msg" id="tx-msg"></blockquote>
+        <button class="btn hot" id="transmit" type="button">transmit to krish <span aria-hidden="true">→</span></button>
+        <p class="help mono" id="tx-note">opens your mail app with the message in it. or just call: <a href="tel:+9779763231786">+977 976-323-1786</a></p>
+      </div>
+    </div>
+    <footer class="end">
+      <div class="end-top">
+        <p class="end-big">end of stack.</p>
+        <div class="stage foot" data-stk="sleeping-ed"></div>
+      </div>
+      <p class="next-ep"><span class="tag">next episode</span>you write back. <svg class="dd" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#d-shuriken" x="-50" y="-50" width="100" height="100"/></svg></p>
+      <section class="book" id="book" aria-labelledby="book-h">
+        <div class="book-h"><h3 id="book-h">sticker book</h3><span class="mono" id="book-n">0 / 8 peeled</span></div>
+        <ol class="book-grid" id="book-grid"></ol>
+        <p class="book-hint mono" id="book-hint">every layer hides one. click a sticker to peel it in here. drag them around, they don't mind.</p>
+      </section>
+      <div class="end-doodles" aria-hidden="true">
+        <figure><svg class="dd" viewBox="0 0 232 70" filter="url(#ink)"><use href="#d-headband"/></svg><figcaption>the village hidden in the stack</figcaption></figure>
+        <figure><svg class="dd" viewBox="0 0 120 100" filter="url(#ink)"><use href="#d-ramen"/></svg><figcaption>built on ramen. lots of it.</figcaption></figure>
+      </div>
+      <p class="mono">© <span id="yr">2026</span> krish shrestha · hand-built in kathmandu, seven layers deep · no trackers · every sound generated from scratch</p>
+      <p class="mono keys">keys: <kbd>q</kbd> 30-second version · <kbd>7</kbd>…<kbd>1</kbd> jump to layer · <kbd>s</kbd> sound · <kbd>b</kbd> sticker book</p>
+    </footer>
+  </div>
+</section>
 
 </main>
 
-<div class="whisper" id="whisper" role="status" aria-live="polite"></div>
-
-<script>
-(function(){
-  // clock
-  const here = document.getElementById('here');
-  function tick(){
-    try{
-      const n = new Date();
-      const t = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kathmandu',hour:'2-digit',minute:'2-digit',hour12:false}).format(n);
-      const h = parseInt(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kathmandu',hour:'2-digit',hour12:false}).format(n),10);
-      let m='awake';
-      if(h<6)m='asleep (probably)';else if(h<10)m='coffee phase';else if(h<13)m='deep work';
-      else if(h<15)m='dal bhat recovery';else if(h<19)m='peak terminal';else if(h<23)m='winding down';
-      else m='probably still up';
-      here.textContent = 'kathmandu · '+t+' · '+m;
-    }catch(e){ here.textContent='kathmandu · now-ish'; }
-  }
-  tick(); setInterval(tick, 30000);
-
-  // now-line rotation
-  const doing=['reading zabbix triggers','watching a vlan converge','writing ansible, deleting ansible','debugging dhcp (again)','teaching luminet a new vendor','ignoring a slack ping','refactoring a bash script into a real program','reading rfc 1918 for fun'];
-  const moods=['mildly caffeinated','suspicious of DNS','fond of syslog','at peace with packets','pre-lunch, optimistic','post-lunch, realistic','one tab from nirvana','quietly amazed things work'];
-  const nd=document.getElementById('now-doing'), nm=document.getElementById('now-mood');
-  const seed=new Date().getMinutes();
-  let di=seed%doing.length, mi=(seed+3)%moods.length;
-  nd.textContent=doing[di]; nm.textContent=moods[mi];
-  setInterval(function(){
-    di=(di+1)%doing.length; mi=(mi+1)%moods.length;
-    nd.style.transition='opacity .25s'; nd.style.opacity=0;
-    nm.style.transition='opacity .25s'; nm.style.opacity=0;
-    setTimeout(function(){ nd.textContent=doing[di]; nm.textContent=moods[mi]; nd.style.opacity=1; nm.style.opacity=1; }, 260);
-  }, 9000);
-
-  // packet hops
-  const pkt=document.getElementById('pkt'), net=pkt.parentElement;
-  function runPacket(){
-    const box=net.getBoundingClientRect();
-    const pre=net.querySelector('pre').getBoundingClientRect();
-    const offX=pre.left-box.left, offY=pre.top-box.top;
-    const gx=7.2, gy=19;
-    const path=[[3,0],[8,0],[14,1],[24,1],[30,1],[35,0],[35,2]];
-    let i=0; pkt.style.opacity=0;
-    function step(){
-      if(i>=path.length){ pkt.style.opacity=0; setTimeout(runPacket,1500); return; }
-      const [c,r]=path[i++];
-      pkt.style.left=(offX+c*gx)+'px';
-      pkt.style.top=(offY+r*gy)+'px';
-      pkt.style.opacity=1;
-      setTimeout(step, 650);
-    }
-    step();
-  }
-  setTimeout(runPacket, 600);
-
-  // k -> whoami
-  document.getElementById('name-k').addEventListener('click', function(){
-    document.getElementById('whoami').classList.toggle('open');
-  });
-
-  // project more
-  document.querySelectorAll('[data-toggle]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      const el=document.getElementById(btn.getAttribute('data-toggle'));
-      if(!el) return;
-      el.classList.toggle('open');
-      btn.classList.toggle('open');
-    });
-  });
-
-  // visits
-  try{
-    const k='k.visits', f='k.firstSeen';
-    let n=parseInt(localStorage.getItem(k)||'0',10)+1;
-    localStorage.setItem(k,String(n));
-    if(!localStorage.getItem(f)) localStorage.setItem(f,new Date().toISOString().slice(0,10));
-    document.getElementById('count').textContent='#'+n;
-    document.getElementById('first-seen').textContent=localStorage.getItem(f);
-  }catch(e){}
-
-  // guestbook
-  const gbList=document.getElementById('gb-list'), gbForm=document.getElementById('gb-form'), gbIn=document.getElementById('gb-input');
-  try{
-    const saved=JSON.parse(localStorage.getItem('k.gb')||'[]');
-    saved.forEach(function(e){ addEntry(e.who,e.what); });
-  }catch(e){}
-  function addEntry(who,what){
-    const li=document.createElement('li');
-    const w=document.createElement('span'); w.className='who'; w.textContent=who;
-    const t=document.createElement('span'); t.className='what'; t.textContent=what;
-    li.appendChild(w); li.appendChild(t); gbList.appendChild(li);
-  }
-  gbForm.addEventListener('submit', function(e){
-    e.preventDefault();
-    const v=gbIn.value.trim(); if(!v) return;
-    addEntry('you', v);
-    try{
-      const cur=JSON.parse(localStorage.getItem('k.gb')||'[]');
-      cur.push({who:'you', what:v});
-      localStorage.setItem('k.gb', JSON.stringify(cur));
-    }catch(err){}
-    gbIn.value='';
-    say('signed. only your browser remembers. which is honestly enough.', 4200);
-  });
-
-  // whisper
-  const whisper=document.getElementById('whisper');
-  let hideT;
-  function say(text, hold){
-    whisper.textContent=text; whisper.classList.add('show');
-    clearTimeout(hideT);
-    hideT=setTimeout(function(){ whisper.classList.remove('show'); }, hold||3800);
-  }
-
-  // cursor trail
-  let lastTrail=0;
-  window.addEventListener('pointermove', function(e){
-    const t=performance.now();
-    if(t-lastTrail<20) return;
-    lastTrail=t;
-    for(let i=0;i<2;i++){
-      const d=document.createElement('div');
-      d.className='trail';
-      const jx=(Math.random()-0.5)*16, jy=(Math.random()-0.5)*16;
-      d.style.left=(e.clientX-2+jx)+'px';
-      d.style.top=(e.clientY-2+jy)+'px';
-      document.body.appendChild(d);
-      requestAnimationFrame(function(){
-        d.style.transform='translate('+((Math.random()-0.5)*20)+'px,'+((Math.random()-0.5)*20)+'px)';
-        d.style.opacity='0';
-      });
-      setTimeout(function(){ d.remove(); }, 900);
-    }
-  }, {passive:true});
-
-  // shortcuts
-  const code=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
-  let buf=[], gAt=0;
-  window.addEventListener('keydown', function(e){
-    if(document.activeElement && document.activeElement.tagName==='INPUT') return;
-    buf.push(e.key);
-    if(buf.length>code.length) buf.shift();
-    if(buf.join(',').toLowerCase()===code.join(',').toLowerCase()){
-      say('// you found it. no prize. that is the prize.', 5200);
-      buf=[];
-    }
-    if(e.key==='?' && !e.metaKey && !e.ctrlKey){
-      say('shortcuts: ↑↑↓↓←→←→ba · g+t top · g+h hello · g+g guestbook · click the k', 5200);
-    }
-    if(e.key==='g') gAt=Date.now();
-    const fresh=gAt && (Date.now()-gAt<900);
-    if(fresh && e.key==='t'){ window.scrollTo({top:0,behavior:'smooth'}); gAt=0; }
-    if(fresh && e.key==='h'){ say('hi '+((navigator.language||'').split('-')[0]||'friend')+' friend. mail: Krishshrestha768@gmail.com', 5200); gAt=0; }
-    if(fresh && e.key==='g'){ document.getElementById('guestbook').scrollIntoView({behavior:'smooth',block:'start'}); gAt=0; }
-  });
-
-  // console note
-  try{
-    const a='color:#e8e8e8;font-family:monospace;font-size:13px';
-    const b='color:#888;font-family:monospace';
-    const c='color:#555;font-family:monospace';
-    console.log('%c  hey.', a);
-    console.log('%c  you are reading devtools on a static html file.', b);
-    console.log('%c  which means you and i have at least one thing in common.', b);
-    console.log('%c  mail: Krishshrestha768@gmail.com', b);
-    console.log('%c  ps: try ? on the page. or click the k.', c);
-  }catch(e){}
-})();
-</script>
+<script src="js/content.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+<script src="js/doodles.js"></script>
+<script src="js/stickers.js"></script>
 </body>
 </html>
