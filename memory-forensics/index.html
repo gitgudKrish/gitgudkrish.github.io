@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- made by tools/build.py from content/projects. edit that, not this. -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory forensics of fileless malware | Krish Shrestha</title>
+<meta name="description" content="Hid a Meterpreter payload inside spoolsv.exe in a Windows 10 lab, then found it again in RAM with Volatility 3.">
+<link rel="canonical" href="https://shresthakrish.com.np/memory-forensics/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Memory forensics of fileless malware">
+<meta property="og:description" content="Hid a Meterpreter payload inside spoolsv.exe in a Windows 10 lab, then found it again in RAM with Volatility 3.">
+<meta property="og:url" content="https://shresthakrish.com.np/memory-forensics/">
+<meta property="og:image" content="https://shresthakrish.com.np/assets/projects/memory-forensics.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css?v=20261226">
+<link rel="stylesheet" href="/css/project.css?v=20261226">
+</head>
+<body style="--c:var(--card)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Memory forensics of fileless malware", "description": "Hid a Meterpreter payload inside spoolsv.exe in a Windows 10 lab, then found it again in RAM with Volatility 3.", "url": "https://shresthakrish.com.np/memory-forensics/", "author": {"@type": "Person", "name": "Krish Shrestha", "url": "https://shresthakrish.com.np/"}}</script>
+<header class="bar"><a class="brand" href="/">krish<span>.sh</span></a><a href="/#l4">← back to the stack</a><a class="cv" href="/cv/Krish-Shrestha-CV.pdf" download>cv ↓</a></header>
+<main>
+<header class="cover">
+<p class="no" aria-hidden="true">2</p>
+<p class="kind">academic project · 2025</p>
+<h1 class="long">Memory forensics of fileless malware</h1>
+<p class="sum">Hid a Meterpreter payload inside spoolsv.exe in a Windows 10 lab, then found it again in RAM with Volatility 3.</p>
+<p class="tools"><span>volatility 3</span><span>metasploit</span><span>autopsy</span><span>wireshark</span><span>dumpit</span></p>
+</header>
+<article>
+<section><h2>The question</h2>
+<p>Fileless malware runs from memory and can leave very little on the disk. If all you have is a copy of the machine's memory, what can you still prove?</p>
+<p>I built both sides in a controlled Windows 10 lab: first the attack, then the investigation.</p>
+</section><section><h2>The attack</h2>
+<ol class="flow"><li><span class="bx"><b>meterpreter</b></span><small>the payload</small></li><li><span class="bx"><b>spoolsv.exe</b></span><small>hollowed out to carry it</small></li><li><span class="bx"><b>SYSTEM</b></span><small>privileges escalated</small></li><li><span class="bx"><b>tcp/443</b></span><small>command channel, dressed as https</small></li></ol>
+</section><section><h2>What memory gave away</h2>
+<ul><li>Memory regions inside the print spooler that had no business being there</li><li>Parent and child processes that did not belong together</li><li>A live command-and-control connection over TCP 443</li></ul>
+<figure class="term" tabindex="0" aria-label="terminal, example output"><figcaption>example output</figcaption><pre><span class="cmd">vol -f mem.raw windows.malfind</span><span class="dim">Process      Protection              Hexdump</span><span class="bad">spoolsv.exe  PAGE_EXECUTE_READWRITE  4d 5a 90 00  MZ..</span><span class="dim"># private, executable, starts with MZ. not a printer driver.</span><span class="cmd">vol -f mem.raw windows.netscan</span><span class="hi">TCPv4  :443  ESTABLISHED  spoolsv.exe</span><span class="dim"># the spooler does not print things to the internet, friend.</span></pre></figure>
+</section><section><h2>Covering the tracks, and uncovering them</h2>
+<p>The second half was anti-forensics. These are the traces it left behind:</p>
+<ul><li>NTFS timestamps that had been changed</li><li>Registry hives taken off the machine</li><li>Event logs that had been cleared</li><li>Deleted files, recovered with Autopsy</li></ul>
+</section><section><h2>In MITRE ATT&amp;CK terms</h2>
+<ul><li><strong>T1055.012</strong> process hollowing</li><li><strong>T1070.001</strong> clear Windows event logs</li><li><strong>T1070.004</strong> file deletion</li><li><strong>T1070.006</strong> timestomping</li></ul></section>
+</article>
+</main>
+<footer>
+<nav class="turn" aria-label="other projects"><a class="p" rel="prev" href="/luminet/"><small>← before this</small>Luminet</a><a class="n" rel="next" href="/arp-spoofing/"><small>next →</small>ARP spoofing lab</a></nav>
+<h2 class="all"><a href="/projects/">all projects</a></h2>
+<ol class="shelf"><li><a class="vol" style="--c:var(--c4);--i:0" href="/luminet/"><b>1</b><span>Luminet</span><small>2026</small></a></li><li><a class="vol" style="--c:var(--card);--i:1" href="/memory-forensics/" aria-current="page"><b>2</b><span>Memory forensics of fileless malware</span><small>2025</small></a></li><li><a class="vol" style="--c:var(--c1);--i:2" href="/arp-spoofing/"><b>3</b><span>ARP spoofing lab</span><small>2024</small></a></li><li class="soon" aria-hidden="true"><i class="vol"><b>4</b><span>next one</span></i></li></ol>
+<p class="bye"><a href="/#tx-msg">write to krish</a><a href="/#l4">back to the stack</a><a href="/cv/Krish-Shrestha-CV.pdf" download>cv (pdf)</a></p>
+</footer>
+</body>
+</html>

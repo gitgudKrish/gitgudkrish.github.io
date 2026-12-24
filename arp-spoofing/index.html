@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- made by tools/build.py from content/projects. edit that, not this. -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARP spoofing lab | Krish Shrestha</title>
+<meta name="description" content="Poisoned ARP to steal plaintext logins on a flat network, then tested DAI to block it and Snort to detect it.">
+<link rel="canonical" href="https://shresthakrish.com.np/arp-spoofing/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ARP spoofing lab">
+<meta property="og:description" content="Poisoned ARP to steal plaintext logins on a flat network, then tested DAI to block it and Snort to detect it.">
+<meta property="og:url" content="https://shresthakrish.com.np/arp-spoofing/">
+<meta property="og:image" content="https://shresthakrish.com.np/assets/projects/arp-spoofing.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css?v=20261226">
+<link rel="stylesheet" href="/css/project.css?v=20261226">
+</head>
+<body style="--c:var(--c1)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "ARP spoofing lab", "description": "Poisoned ARP to steal plaintext logins on a flat network, then tested DAI to block it and Snort to detect it.", "url": "https://shresthakrish.com.np/arp-spoofing/", "author": {"@type": "Person", "name": "Krish Shrestha", "url": "https://shresthakrish.com.np/"}}</script>
+<header class="bar"><a class="brand" href="/">krish<span>.sh</span></a><a href="/#l4">← back to the stack</a><a class="cv" href="/cv/Krish-Shrestha-CV.pdf" download>cv ↓</a></header>
+<main>
+<header class="cover">
+<p class="no" aria-hidden="true">3</p>
+<p class="kind">security lab · 2024</p>
+<h1 class="long">ARP spoofing lab</h1>
+<p class="sum">Poisoned ARP to steal plaintext logins on a flat network, then tested DAI to block it and Snort to detect it.</p>
+<p class="tools"><span>bettercap</span><span>ettercap</span><span>wireshark</span><span>snort</span><span>dai</span><span>metasploitable</span></p>
+</header>
+<article>
+<section><h2>The idea</h2>
+<p>ARP answers one question, "who has this address?", and believes whoever replies. On a flat network that is enough to put yourself in the middle.</p>
+<p>Everything here ran in an isolated lab against Metasploitable.</p>
+</section><section><h2>The attack</h2>
+<ol class="flow"><li><span class="bx"><b>victim</b></span><small>asks for the gateway</small></li><li><span class="bx"><b>attacker</b></span><small>&quot;that&#x27;s me&quot;</small></li><li><span class="bx"><b>gateway</b></span><small>gets everything, one hop late</small></li></ol>
+<p>With both sides poisoned, the traffic passes through the attacker, and unencrypted credentials can simply be read.</p>
+<figure class="term" tabindex="0" aria-label="terminal, example output"><figcaption>example output</figcaption><pre><span class="cmd">bettercap -iface eth0 -eval &#x27;set arp.spoof.fullduplex true; arp.spoof on; net.sniff on&#x27;</span><span class="hi">[arp.spoof] poisoning 10.0.10.23 and 10.0.10.1</span><span class="bad">[net.sniff] 10.0.10.23 POST /login  user=admin pass=••••••</span><span class="dim"># plaintext credentials. still.</span><span class="dim"># with dai on the switch:</span><span class="ok">[dai]   invalid arp replies dropped</span><span class="dim"># with snort listening:</span><span class="ok">[snort] ARP spoof detected</span></pre></figure>
+</section><section><h2>The two defences</h2>
+<ul><li><strong>Dynamic ARP Inspection</strong> blocks it. The switch checks each ARP reply and drops the ones that lie.</li><li><strong>Snort</strong> detects it. As an IDS it does not stop anything, but somebody finds out.</li></ul>
+</section><section><h2>In MITRE ATT&amp;CK terms</h2>
+<ul><li><strong>T1557.002</strong> adversary in the middle: ARP cache poisoning</li></ul></section>
+</article>
+</main>
+<footer>
+<nav class="turn" aria-label="other projects"><a class="p" rel="prev" href="/memory-forensics/"><small>← before this</small>Memory forensics of fileless malware</a></nav>
+<h2 class="all"><a href="/projects/">all projects</a></h2>
+<ol class="shelf"><li><a class="vol" style="--c:var(--c4);--i:0" href="/luminet/"><b>1</b><span>Luminet</span><small>2026</small></a></li><li><a class="vol" style="--c:var(--card);--i:1" href="/memory-forensics/"><b>2</b><span>Memory forensics of fileless malware</span><small>2025</small></a></li><li><a class="vol" style="--c:var(--c1);--i:2" href="/arp-spoofing/" aria-current="page"><b>3</b><span>ARP spoofing lab</span><small>2024</small></a></li><li class="soon" aria-hidden="true"><i class="vol"><b>4</b><span>next one</span></i></li></ol>
+<p class="bye"><a href="/#tx-msg">write to krish</a><a href="/#l4">back to the stack</a><a href="/cv/Krish-Shrestha-CV.pdf" download>cv (pdf)</a></p>
+</footer>
+</body>
+</html>
