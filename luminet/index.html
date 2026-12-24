@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- made by tools/build.py from content/projects. edit that, not this. -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luminet | Krish Shrestha</title>
+<meta name="description" content="One web GUI that configures Cisco, Arista and MikroTik through Ansible, with roles, an audit log and one-click rollback.">
+<link rel="canonical" href="https://shresthakrish.com.np/luminet/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Luminet">
+<meta property="og:description" content="One web GUI that configures Cisco, Arista and MikroTik through Ansible, with roles, an audit log and one-click rollback.">
+<meta property="og:url" content="https://shresthakrish.com.np/luminet/">
+<meta property="og:image" content="https://shresthakrish.com.np/assets/projects/luminet.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css?v=20261226">
+<link rel="stylesheet" href="/css/project.css?v=20261226">
+</head>
+<body style="--c:var(--c4)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Luminet", "description": "One web GUI that configures Cisco, Arista and MikroTik through Ansible, with roles, an audit log and one-click rollback.", "url": "https://shresthakrish.com.np/luminet/", "author": {"@type": "Person", "name": "Krish Shrestha", "url": "https://shresthakrish.com.np/"}}</script>
+<header class="bar"><a class="brand" href="/">krish<span>.sh</span></a><a href="/#l4">← back to the stack</a><a class="cv" href="/cv/Krish-Shrestha-CV.pdf" download>cv ↓</a></header>
+<main>
+<header class="cover">
+<p class="no" aria-hidden="true">1</p>
+<p class="kind">final year project · 2025 – 2026</p>
+<h1>Luminet</h1>
+<p class="sum">One web GUI that configures Cisco, Arista and MikroTik through Ansible, with roles, an audit log and one-click rollback.</p>
+<p class="tools"><span>django</span><span>ansible</span><span>python</span><span>git</span><span>cisco</span><span>arista</span><span>mikrotik</span></p>
+</header>
+<article>
+<section><h2>The problem</h2>
+<p>Cisco, Arista and MikroTik all want the same VLAN typed in three different ways. Luminet puts one web page in front of all three, so a change is made once and comes out right on each.</p>
+</section><section><h2>How it fits together</h2>
+<ol class="flow"><li><span class="bx"><b>browser</b></span><small>one web GUI</small></li><li><span class="bx"><b>django</b></span><small>roles, jobs, audit log</small></li><li><span class="bx"><b>ansible</b></span><small>one task, three syntaxes</small></li><li><span class="bx"><b>cisco</b><b>arista</b><b>mikrotik</b></span><small>the switches</small></li><li><span class="bx"><b>git</b></span><small>encrypted config backups</small></li></ol>
+</section><section><h2>What it does</h2>
+<ul><li>Creates and manages VLANs</li><li>Configures ports</li><li>Discovers each device's interfaces on its own</li><li>Backs up the running configuration, encrypted, into Git</li><li>Rolls back to a stable configuration with one click</li></ul>
+</section><section><h2>Keeping it safe</h2>
+<p>One login here can change every switch, so:</p>
+<ul><li><strong>Three roles.</strong> Admin, Operator and Viewer. Not everyone who can look can push.</li><li><strong>An audit log.</strong> Every change is a job, and every job is tracked, so "who did that?" has an answer.</li><li><strong>Encrypted backups.</strong> Configurations hold secrets. They are not stored as plain text.</li><li><strong>A way back.</strong> Every version is in Git, which is what makes the rollback one click.</li></ul>
+</section><section><h2>One change, start to finish</h2>
+<figure class="term" tabindex="0" aria-label="terminal, example output"><figcaption>example output</figcaption><pre><span class="cmd">ansible-playbook -i inventory/ vlan-push.yml --limit switches</span><span class="dim">PLAY [switches] ********************************</span><span class="out">TASK [gather vendor facts] ............... ok</span><span class="hi">TASK [cisco_ios : create vlan 42] ........ changed</span><span class="hi">TASK [arista_eos : create vlan 42] ....... changed</span><span class="hi">TASK [mikrotik : create vlan 42] ......... changed</span><span class="out">TASK [audit : write job record] .......... ok</span><span class="dim">PLAY RECAP *************************************</span><span class="ok">cisco-sw-01   ok=3 changed=1 failed=0 skipped=2</span><span class="ok">arista-sw-01  ok=3 changed=1 failed=0 skipped=2</span><span class="ok">mkt-edge-01   ok=3 changed=1 failed=0 skipped=2</span><span class="dim"># 3 vendors. 1 vlan. nothing typed by hand.</span></pre></figure></section>
+</article>
+</main>
+<footer>
+<nav class="turn" aria-label="other projects"><a class="n" rel="next" href="/memory-forensics/"><small>next →</small>Memory forensics of fileless malware</a></nav>
+<h2 class="all"><a href="/projects/">all projects</a></h2>
+<ol class="shelf"><li><a class="vol" style="--c:var(--c4);--i:0" href="/luminet/" aria-current="page"><b>1</b><span>Luminet</span><small>2026</small></a></li><li><a class="vol" style="--c:var(--card);--i:1" href="/memory-forensics/"><b>2</b><span>Memory forensics of fileless malware</span><small>2025</small></a></li><li><a class="vol" style="--c:var(--c1);--i:2" href="/arp-spoofing/"><b>3</b><span>ARP spoofing lab</span><small>2024</small></a></li><li class="soon" aria-hidden="true"><i class="vol"><b>4</b><span>next one</span></i></li></ol>
+<p class="bye"><a href="/#tx-msg">write to krish</a><a href="/#l4">back to the stack</a><a href="/cv/Krish-Shrestha-CV.pdf" download>cv (pdf)</a></p>
+</footer>
+</body>
+</html>

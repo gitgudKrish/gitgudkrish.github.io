@@ -11,28 +11,17 @@
     io.observe(thrown.parentElement.querySelector("h2"));
   }
 
-  // L1: transmit → full-screen manga impact panel
-  const impact = document.getElementById("impact");
-  const tx = document.getElementById("transmit");
-  if (impact && tx && !RM) {
-    tx.addEventListener("click", () => {
-      impact.classList.remove("on"); void impact.offsetWidth; impact.classList.add("on");
-      setTimeout(() => impact.classList.remove("on"), 1150);
-    });
-  }
-
-  // L7: hand seals. snake → ram → tiger casts the network clone jutsu
+  // L7: hand seals. ram → snake → tiger casts the shadow clone jutsu (on the sticker from the cover)
   const SND = window.Sound;
   const play = n => { if (SND) SND.play(n); };
-  const ORDER = ["snake", "ram", "tiger"];
+  const ORDER = ["ram", "snake", "tiger"];
   const seals = [...document.querySelectorAll(".seal")];
   const out = document.getElementById("seal-out");
-  const panel = document.querySelector(".p-title");
-  const name = panel && panel.querySelector(".name");
+  const panel = document.querySelector(".manga");
   let got = [], busy = false;
 
   const LINES = {
-    fizzle: ["the chakra fizzles. <b>snake → ram → tiger</b>", "wrong seal. even naruto needed a few tries.", "packet dropped. retransmit: <b>snake → ram → tiger</b>"],
+    fizzle: ["the chakra fizzles. <b>ram → snake → tiger</b>", "wrong seal. even naruto needed a few tries.", "packet dropped. retransmit: <b>ram → snake → tiger</b>"],
   };
   const pick = a => a[Math.floor(Math.random() * a.length)];
 
@@ -51,33 +40,30 @@
   function jutsu() {
     busy = true;
     play("poof");
-    const r = name.getBoundingClientRect(), pr = panel.getBoundingClientRect();
-    const cx = r.left - pr.left + r.width * 0.45, cy = r.top - pr.top + r.height * 0.5;
-    if (!RM) { poofAt(cx - 120, cy - 10); poofAt(cx + 140, cy + 20); }
-    const clones = ["c1", "c2"].map(c => {
-      const k = name.cloneNode(true);
-      k.removeAttribute("aria-label"); k.setAttribute("aria-hidden", "true");
-      k.classList.add("clone", c);
-      k.style.left = name.offsetLeft + "px"; k.style.top = name.offsetTop + "px"; k.style.width = name.offsetWidth + "px";
-      panel.insertBefore(k, name);
+    const W = panel.offsetWidth, n = W < 700 ? 3 : 5, w = W < 700 ? 92 : 128;
+    const clones = Array.from({length: n}, (_, i) => {
+      const k = document.createElement("img"), x = W * (i + .5) / n, y = 40 + (i % 2) * 46;
+      k.src = "assets/stickers/naruto.webp"; k.alt = ""; k.className = "clone";
+      k.style.cssText = `left:${x - w / 2}px;top:${y - 90}px;width:${w}px;--r:${(i % 2 ? 1 : -1) * (4 + i * 2)}deg;animation-delay:${i * 90}ms`;
+      if (!RM) setTimeout(() => poofAt(x, y), i * 90);
+      panel.appendChild(k);
       return k;
     });
-    out.innerHTML = "多重 <b>network clone jutsu!</b><br>3 / 3 nodes up · redundancy achieved";
+    out.innerHTML = `多重 <b>network clone jutsu!</b><br>${n} / ${n} nodes up · redundancy achieved`;
     setTimeout(() => {
-      clones.forEach(k => k.classList.add("out"));
-      if (!RM) poofAt(cx, cy, "ポン");
+      clones.forEach((k, i) => { k.classList.add("out"); if (!RM) poofAt(k.offsetLeft + w / 2, k.offsetTop + w * .8, i ? "" : "ポン"); });
       play("poof");
       setTimeout(() => {
         clones.forEach(k => k.remove());
         seals.forEach(b => b.classList.remove("lit"));
         got = []; busy = false;
-        out.innerHTML = "nice. (that one's real failover, by the way.) again? <b>snake → ram → tiger</b>";
+        out.innerHTML = "nice. three of me, no single point of failure. again? <b>ram → snake → tiger</b>";
       }, 420);
-    }, 3600);
+    }, 3200);
   }
 
   seals.forEach(b => b.addEventListener("click", () => {
-    if (busy || !name) return;
+    if (busy || !panel) return;
     const s = b.dataset.seal;
     play("seal");
     if (s === ORDER[got.length]) {

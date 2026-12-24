@@ -1,6 +1,7 @@
 # local-only: source art + scratch
 *.jpeg
 *.jpg
+!assets/projects/*.jpg
 /*.png
 /*.webp
 *.pdf

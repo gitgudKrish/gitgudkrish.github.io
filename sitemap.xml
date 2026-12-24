@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://shresthakrish.com.np/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://shresthakrish.com.np/</loc></url>
+  <url><loc>https://shresthakrish.com.np/projects/</loc></url>
+  <url><loc>https://shresthakrish.com.np/luminet/</loc></url>
+  <url><loc>https://shresthakrish.com.np/memory-forensics/</loc></url>
+  <url><loc>https://shresthakrish.com.np/arp-spoofing/</loc></url>
 </urlset>
