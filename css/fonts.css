@@ -1,0 +1,35 @@
+/* shared by the home page and the project pages: fonts, colours, and the shelf of projects.
+   the fonts are cut down to the letters the site uses and served from here, so no visitor is sent to a third party. */
+@font-face{font-family:"Bricolage Grotesque";src:url(/assets/fonts/bricolage.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(/assets/fonts/jetbrains-mono.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Caveat";src:url(/assets/fonts/caveat.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Dela Gothic One";src:url(/assets/fonts/dela-gothic.woff2) format("woff2");font-display:swap}
+:root{
+  --c7:#ff5a1f; --c6:#e8a317; --c5:#2f9e6e; --c4:#2fb3c9; --c3:#5b93f7; --c2:#a184f8; --c1:#e8834a;
+  --ink:#15130f; --ink-2:#5f5a52; --paper:#f3efe7;
+  --lt:#eceff3; --lt-2:#8f9bab;
+  --c7t:#b8380a; --c5t:#1a6545; /* the orange, dark enough to read as small text on paper */
+  --bg7:#f3efe7; --bg6:#ebe5d8; --bg5:#dbe2e3; --bg4:#1b2a3d; --bg3:#121d2c; --bg2:#0c131e; --bg1:#07090c; --card:#fffdf7;
+  --display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sfx:"Dela Gothic One", sans-serif;
+  --hand:"Caveat", cursive;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --bar-h:60px;
+  --cur:var(--c7);
+}
+
+/* ═════════ the shelf: every project is a volume ═════════ */
+.shelf{--h:clamp(234px,19vw,270px);list-style:none;display:flex;align-items:flex-end;gap:5px;margin:0;padding:26px 14px 0;border-bottom:12px solid var(--card);overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.shelf li{flex:none;margin:0;padding:0}
+.vol{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;width:clamp(54px,5.2vw,74px);height:calc(var(--h) - mod(var(--i,0),3)*11px);padding:12px 0 10px;background:var(--c);color:var(--ink);border:3px solid var(--ink);border-bottom:0;text-decoration:none;font-style:normal;
+  box-shadow:inset 7px 0 0 rgba(255,255,255,.22),inset -6px 0 0 rgba(0,0,0,.14);transition:translate .28s cubic-bezier(.2,1.5,.4,1)}
+.vol b{font:800 34px/.9 var(--display);letter-spacing:-.05em}
+.vol span{flex:1;min-height:0;writing-mode:vertical-rl;font:800 16px/1.05 var(--display);letter-spacing:-.02em;overflow:hidden;text-wrap:balance;display:flex;align-items:center}
+.vol small{font:700 12px var(--mono)}
+.vol:hover,.vol:focus-visible{translate:0 -16px}
+.vol:focus-visible{outline:4px solid #fff;outline-offset:-9px}
+.vol[aria-current]{translate:0 -16px}
+.soon .vol{background:none;color:inherit;border:2.5px dashed currentColor;border-bottom:0;box-shadow:none;opacity:.7;rotate:4deg;transform-origin:0 100%;margin-left:7px;translate:none}
+.soon .vol span{font:600 21px/1 var(--hand)}
+@view-transition{navigation:auto}
