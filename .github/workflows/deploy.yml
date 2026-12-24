@@ -10,9 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: project pages are up to date
+        run: python3 tools/build.py --check
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: .
-          exclude_assets: '.github,README.md,.gitignore'
+          exclude_assets: '.github,README.md,.gitignore,content,tools'
           cname: shresthakrish.com.np

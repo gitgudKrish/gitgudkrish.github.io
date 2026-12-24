@@ -87,7 +87,7 @@ window.Sound = (() => {
     try { localStorage.setItem(KEY, v ? "1" : "0"); } catch (e) {}
     emit();
     if (v) {
-      await ensure();
+      await ensure(); if (!on) return;   // switched off again while it was loading
       if (mode === "webaudio") {
         if (ctx.state === "suspended") await ctx.resume();
         master.gain.setTargetAtTime(1, ctx.currentTime, 0.3);
@@ -112,6 +112,12 @@ window.Sound = (() => {
       const c = a.cloneNode(); c.volume = SFX_VOL; c.play().catch(() => {});
     }
   }
+
+  document.addEventListener("visibilitychange", () => {   // no music from a tab nobody is looking at
+    if (!on || !mode) return;
+    if (mode === "webaudio") document.hidden ? ctx.suspend() : ctx.resume();
+    else ["surface", "deep"].forEach(k => document.hidden ? els[k].pause() : els[k].play().catch(() => {}));
+  });
 
   return {
     get on() { return on; },
